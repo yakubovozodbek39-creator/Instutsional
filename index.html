@@ -1,11 +1,4 @@
-showScreen(resultScreen);
-    }
-
-    toggleReviewBtn.addEventListener("click", () => {
-      reviewContainer.classList.toggle("hidden");
-    });
-
-    // ====================<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
@@ -1225,7 +1218,16 @@ showScreen(resultScreen);
       } else {
         toggleReviewBtn.classList.add("hidden");
         reviewContainer.innerHTML = "";
-      }=====================================================
+      }
+
+      showScreen(resultScreen);
+    }
+
+    toggleReviewBtn.addEventListener("click", () => {
+      reviewContainer.classList.toggle("hidden");
+    });
+
+    // =========================================================================
     // EVENT LISTENERS
     // =========================================================================
     startQuizBtn.addEventListener("click", startQuiz);

@@ -1,0 +1,1244 @@
+showScreen(resultScreen);
+    }
+
+    toggleReviewBtn.addEventListener("click", () => {
+      reviewContainer.classList.toggle("hidden");
+    });
+
+    // ====================<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Institutsional iqtisodiyot — Test Tizimi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      /* Light Mode Tokens */
+      --bg-gradient: radial-gradient(circle at 12% 18%, rgba(0, 122, 255, 0.14), transparent 40%),
+                     radial-gradient(circle at 88% 12%, rgba(0, 31, 63, 0.16), transparent 42%),
+                     radial-gradient(circle at 50% 88%, rgba(88, 86, 214, 0.12), transparent 48%),
+                     linear-gradient(135deg, #F0F4FA 0%, #E6ECF5 50%, #F7F9FC 100%);
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 20px 50px rgba(0, 31, 63, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --text-primary: #0B1F3A;
+      --text-secondary: #475569;
+      --navy-accent: #001F3F;
+      --navy-accent-hover: #0B2E59;
+      --navy-soft: rgba(0, 31, 63, 0.08);
+      --option-bg: rgba(255, 255, 255, 0.65);
+      --option-border: rgba(0, 31, 63, 0.10);
+      --option-hover: rgba(255, 255, 255, 0.95);
+      --chip-bg: rgba(255, 255, 255, 0.6);
+      --chip-border: rgba(0, 31, 63, 0.12);
+      --orb-1: rgba(0, 122, 255, 0.18);
+      --orb-2: rgba(0, 31, 63, 0.14);
+      --track-bg: rgba(0, 31, 63, 0.10);
+    }
+
+    [data-theme="dark"] {
+      /* Dark Mode Tokens (Deep Navy iOS Glass) */
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(10, 132, 255, 0.20), transparent 40%),
+                     radial-gradient(circle at 85% 15%, rgba(94, 92, 230, 0.18), transparent 42%),
+                     radial-gradient(circle at 50% 85%, rgba(0, 64, 128, 0.28), transparent 48%),
+                     linear-gradient(145deg, #040B16 0%, #071529 50%, #0B1F3A 100%);
+      --glass-bg: rgba(11, 31, 58, 0.62);
+      --glass-bg-strong: rgba(14, 38, 70, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --text-primary: #FFFFFF;
+      --text-secondary: #B8C7DC;
+      --navy-accent: #FFFFFF;
+      --navy-accent-hover: #E6EEF8;
+      --navy-soft: rgba(255, 255, 255, 0.10);
+      --option-bg: rgba(255, 255, 255, 0.06);
+      --option-border: rgba(255, 255, 255, 0.14);
+      --option-hover: rgba(255, 255, 255, 0.12);
+      --chip-bg: rgba(255, 255, 255, 0.08);
+      --chip-border: rgba(255, 255, 255, 0.16);
+      --orb-1: rgba(10, 132, 255, 0.22);
+      --orb-2: rgba(94, 92, 230, 0.16);
+      --track-bg: rgba(255, 255, 255, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      transition: background 0.4s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating orbs behind glass */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    .ambient-orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: -80px;
+      background: var(--orb-1);
+    }
+    .ambient-orb-2 {
+      width: 380px;
+      height: 380px;
+      bottom: -100px;
+      right: -80px;
+      background: var(--orb-2);
+      animation-delay: -6s;
+    }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -20px) scale(1.08); }
+    }
+
+    /* Frosted glass card */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 28px;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-chip {
+      background: var(--chip-bg);
+      border: 1px solid var(--chip-border);
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .glass-chip:hover {
+      background: var(--option-hover);
+      transform: translateY(-1px);
+    }
+    .glass-chip.active {
+      background: var(--navy-accent);
+      color: #FFFFFF;
+      border-color: var(--navy-accent);
+      box-shadow: 0 8px 20px rgba(0, 31, 63, 0.28);
+    }
+    [data-theme="dark"] .glass-chip.active {
+      color: #001F3F;
+      box-shadow: 0 8px 22px rgba(255, 255, 255, 0.20);
+    }
+
+    /* Primary iOS button */
+    .btn-primary {
+      background: var(--navy-accent);
+      color: #FFFFFF;
+      border: none;
+      box-shadow: 0 12px 28px rgba(0, 31, 63, 0.26);
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    [data-theme="dark"] .btn-primary {
+      color: #001F3F;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .btn-primary:hover {
+      background: var(--navy-accent-hover);
+      transform: translateY(-2px);
+    }
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Answer option buttons */
+    .option-btn {
+      background: var(--option-bg);
+      border: 1.5px solid var(--option-border);
+      color: var(--text-primary);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      text-align: left;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--option-hover);
+      border-color: rgba(0, 122, 255, 0.45);
+      transform: translateY(-1px);
+    }
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .option-letter {
+      background: var(--navy-soft);
+      color: var(--text-primary);
+      transition: all 0.22s ease;
+    }
+
+    /* Feedback states */
+    .option-correct {
+      background: rgba(16, 185, 129, 0.18) !important;
+      border-color: #10B981 !important;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.22);
+      animation: popSuccess 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .option-correct .option-letter {
+      background: #10B981 !important;
+      color: #FFFFFF !important;
+    }
+
+    .option-wrong {
+      background: rgba(239, 68, 68, 0.18) !important;
+      border-color: #EF4444 !important;
+      box-shadow: 0 8px 24px rgba(239, 68, 68, 0.20);
+      animation: shakeWrong 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    .option-wrong .option-letter {
+      background: #EF4444 !important;
+      color: #FFFFFF !important;
+    }
+
+    .option-dimmed {
+      opacity: 0.58;
+    }
+
+    @keyframes popSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeWrong {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* Screen transitions */
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Custom range slider */
+    input[type="range"].ios-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--track-bg);
+      outline: none;
+    }
+    input[type="range"].ios-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--navy-accent);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    [data-theme="dark"] input[type="range"].ios-slider::-webkit-slider-thumb {
+      border-color: #0B1F3A;
+    }
+    input[type="range"].ios-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    /* Telegram pill hover */
+    .tg-link {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: all 0.24s ease;
+    }
+    .tg-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(34, 158, 217, 0.55);
+      box-shadow: 0 10px 24px rgba(34, 158, 217, 0.18);
+    }
+
+    .progress-track {
+      background: var(--track-bg);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen relative">
+  <!-- Ambient Background Orbs -->
+  <div class="ambient-orb ambient-orb-1"></div>
+  <div class="ambient-orb ambient-orb-2"></div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 w-full max-w-2xl mx-auto px-4 py-5 sm:py-8 flex-1 flex flex-col justify-between">
+    <!-- Top Header Bar -->
+    <header class="flex items-center justify-between mb-5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-md"
+             style="background: var(--navy-accent); color: var(--bg-icon, #fff);" id="brandBadge">
+          <svg class="w-5 h-5" id="brandIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider opacity-70" style="color: var(--text-secondary);">iOS Glass Test</p>
+          <p class="text-sm font-bold leading-tight">Institutsional iqtisodiyot</p>
+        </div>
+      </div>
+
+      <!-- Dark / Light Mode Toggle -->
+      <button id="themeToggle"
+              aria-label="Tun/Kun rejimi"
+              class="glass-chip px-3.5 py-2 rounded-2xl flex items-center gap-2 text-xs sm:text-sm font-semibold cursor-pointer">
+        <span id="themeIcon" class="text-base leading-none">🌙</span>
+        <span id="themeLabel">Tun</span>
+      </button>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-1 flex flex-col justify-center">
+
+      <!-- 1. SETTINGS / HOME SCREEN -->
+      <section id="homeScreen" class="screen active">
+        <div class="glass-card p-6 sm:p-8">
+          <div class="text-center mb-7">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-3"
+                  style="background: var(--navy-soft); color: var(--text-primary);">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              Interaktiv Test Platformasi
+            </span>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
+              Institutsional iqtisodiyot
+            </h1>
+            <p id="totalQuestionsSubtitle" class="text-sm sm:text-base font-medium" style="color: var(--text-secondary);">
+              Barcha test savollari • Har safar javoblar tasodifiy (random) joylashadi
+            </p>
+          </div>
+
+          <!-- Question Count Selector -->
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="text-xs sm:text-sm font-bold uppercase tracking-wide opacity-80">Savollar soni</label>
+              <span id="selectedCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"
+                    style="background: var(--navy-soft);">20 ta</span>
+            </div>
+            <div class="grid grid-cols-4 sm:grid-cols-7 gap-2" id="countSelector">
+              <button type="button" data-count="10" class="glass-chip py-2.5 rounded-2xl text-sm font-bold cursor-pointer">10</button>
+              <button type="button" data-count="20" class="glass-chip active py-2.5 rounded-2xl text-sm font-bold cursor-pointer">20</button>
+              <button type="button" data-count="30" class="glass-chip py-2.5 rounded-2xl text-sm font-bold cursor-pointer">30</button>
+              <button type="button" data-count="40" class="glass-chip py-2.5 rounded-2xl text-sm font-bold cursor-pointer">40</button>
+              <button type="button" data-count="50" class="glass-chip py-2.5 rounded-2xl text-sm font-bold cursor-pointer">50</button>
+              <button type="button" data-count="100" class="glass-chip py-2.5 rounded-2xl text-sm font-bold cursor-pointer">100</button>
+              <button type="button" data-count="all" class="glass-chip col-span-2 sm:col-span-1 py-2.5 rounded-2xl text-sm font-bold cursor-pointer">Jami</button>
+            </div>
+          </div>
+
+          <!-- Timer Selector -->
+          <div class="mb-6">
+            <div class="flex items-center justify-between mb-2.5">
+              <label class="text-xs sm:text-sm font-bold uppercase tracking-wide opacity-80">Har bir savol uchun vaqt</label>
+              <span id="selectedTimeBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"
+                    style="background: var(--navy-soft);">30 soniya</span>
+            </div>
+            <input type="range" id="timeSlider" min="10" max="60" step="5" value="30" class="ios-slider mb-3" />
+            <div class="grid grid-cols-7 gap-1" id="timePresets">
+              <button type="button" data-time="10" class="glass-chip py-1.5 rounded-xl text-xs font-semibold cursor-pointer">10s</button>
+              <button type="button" data-time="15" class="glass-chip py-1.5 rounded-xl text-xs font-semibold cursor-pointer">15s</button>
+              <button type="button" data-time="20" class="glass-chip py-1.5 rounded-xl text-xs font-semibold cursor-pointer">20s</button>
+              <button type="button" data-time="30" class="glass-chip active py-1.5 rounded-xl text-xs font-semibold cursor-pointer">30s</button>
+              <button type="button" data-time="40" class="glass-chip py-1.5 rounded-xl text-xs font-semibold cursor-pointer">40s</button>
+              <button type="button" data-time="50" class="glass-chip py-1.5 rounded-xl text-xs font-semibold cursor-pointer">50s</button>
+              <button type="button" data-time="60" class="glass-chip py-1.5 rounded-xl text-xs font-semibold cursor-pointer">60s</button>
+            </div>
+          </div>
+
+          <!-- Order Mode Toggle -->
+          <div class="mb-7">
+            <label class="block text-xs sm:text-sm font-bold uppercase tracking-wide opacity-80 mb-2.5">Savollar tartibi</label>
+            <div class="grid grid-cols-2 gap-2.5" id="orderSelector">
+              <button type="button" data-order="sequential" class="glass-chip py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <span>📋</span> Tartib
+              </button>
+              <button type="button" data-order="random" class="glass-chip active py-3 rounded-2xl text-sm font-bold flex items-center justify-center gap-2 cursor-pointer">
+                <span>🎲</span> Random
+              </button>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <button id="startQuizBtn" class="btn-primary w-full py-4 rounded-2xl text-base sm:text-lg font-extrabold tracking-wide cursor-pointer flex items-center justify-center gap-2">
+            <span>Testni boshlash</span>
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. QUIZ GAMEPLAY SCREEN -->
+      <section id="quizScreen" class="screen">
+        <div class="glass-card p-5 sm:p-7">
+          <!-- Top Meta Bar -->
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <button id="quitToHomeBtn" class="glass-chip px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer flex items-center gap-1">
+              ← Chiqish
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="glass-chip px-3 py-1.5 rounded-xl text-xs font-bold">
+                <span id="questionCounter">1 / 20</span>
+              </span>
+              <span class="glass-chip px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-500">
+                ✓ <span id="liveScore">0</span>
+              </span>
+              <span id="timerBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold tabular-nums bg-emerald-500/20 text-emerald-600 border border-emerald-500/30">
+                <span id="timerText">30</span>s
+              </span>
+            </div>
+          </div>
+
+          <!-- Overall Quiz Progress Bar -->
+          <div class="progress-track h-1.5 w-full mb-2">
+            <div id="overallProgress" class="h-full rounded-full transition-all duration-300" style="width: 5%; background: var(--navy-accent);"></div>
+          </div>
+
+          <!-- Question Timer Bar -->
+          <div class="progress-track h-2 w-full mb-6">
+            <div id="timerBar" class="h-full rounded-full transition-all duration-200 bg-emerald-500" style="width: 100%;"></div>
+          </div>
+
+          <!-- Question Text -->
+          <div class="mb-6">
+            <p id="questionText" class="text-base sm:text-xl font-bold leading-snug"></p>
+          </div>
+
+          <!-- Options Container -->
+          <div id="optionsContainer" class="flex flex-col gap-3 mb-5"></div>
+
+          <!-- Feedback & 3-Second Auto-Advance Bar -->
+          <div id="feedbackPanel" class="hidden mt-4 pt-4 border-t border-white/20">
+            <div class="flex items-center justify-between gap-3 mb-2.5">
+              <p id="feedbackMessage" class="text-sm font-bold"></p>
+              <button id="nextBtn" class="glass-chip px-4 py-2 rounded-xl text-xs sm:text-sm font-bold cursor-pointer shrink-0">
+                Keyingisi →
+              </button>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-medium" style="color: var(--text-secondary);">
+              <span id="autoNextText">Keyingi savolga 3 soniyada o‘tiladi...</span>
+            </div>
+            <div class="progress-track h-1.5 w-full mt-2">
+              <div id="autoNextBar" class="h-full rounded-full bg-blue-500" style="width: 100%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RESULTS SCREEN -->
+      <section id="resultScreen" class="screen">
+        <div class="glass-card p-6 sm:p-8 text-center">
+          <div id="resultEmoji" class="text-5xl mb-3">🏆</div>
+          <h2 id="resultTitle" class="text-2xl sm:text-3xl font-extrabold mb-1">Ajoyib natija!</h2>
+          <p id="resultSubtitle" class="text-sm sm:text-base mb-6" style="color: var(--text-secondary);">
+            Siz testni muvaffaqiyatli yakunladingiz.
+          </p>
+
+          <!-- Percentage Circle -->
+          <div class="w-32 h-32 mx-auto rounded-full flex flex-col items-center justify-center mb-6 border-4"
+               id="scoreCircle" style="border-color: #10B981; background: rgba(16, 185, 129, 0.12);">
+            <span id="resultPercent" class="text-3xl font-extrabold">0%</span>
+            <span class="text-xs font-semibold opacity-80">To‘g‘ri</span>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="grid grid-cols-3 gap-3 mb-7">
+            <div class="p-3.5 rounded-2xl" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.28);">
+              <p class="text-2xl font-extrabold text-emerald-500" id="statCorrect">0</p>
+              <p class="text-xs font-semibold" style="color: var(--text-secondary);">To‘g‘ri</p>
+            </div>
+            <div class="p-3.5 rounded-2xl" style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.28);">
+              <p class="text-2xl font-extrabold text-red-500" id="statWrong">0</p>
+              <p class="text-xs font-semibold" style="color: var(--text-secondary);">Xato</p>
+            </div>
+            <div class="p-3.5 rounded-2xl" style="background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.28);">
+              <p class="text-2xl font-extrabold text-amber-500" id="statTimeout">0</p>
+              <p class="text-xs font-semibold" style="color: var(--text-secondary);">Vaqt tugadi</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+            <button id="restartBtn" class="btn-primary py-3.5 rounded-2xl text-sm sm:text-base font-bold cursor-pointer">
+              🔄 Qayta boshlash
+            </button>
+            <button id="homeBtn" class="glass-chip py-3.5 rounded-2xl text-sm sm:text-base font-bold cursor-pointer">
+              🏠 Bosh sahifaga qaytish
+            </button>
+          </div>
+
+          <!-- Wrong Answers Review Toggle & Container -->
+          <button id="toggleReviewBtn" class="hidden glass-chip w-full py-3 rounded-2xl text-sm font-bold cursor-pointer mb-3">
+            🔍 Xato javoblarni ko‘rish (<span id="reviewCount">0</span>)
+          </button>
+          <div id="reviewContainer" class="hidden text-left max-h-80 overflow-y-auto flex flex-col gap-3 pr-1"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER WITH TELEGRAM LINK -->
+    <footer class="mt-6 flex justify-center">
+      <a href="https://t.me/yakubov_mvp" target="_blank" rel="noopener noreferrer"
+         class="tg-link inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full text-sm font-semibold no-underline"
+         style="color: var(--text-primary);">
+        <span class="w-6 h-6 rounded-full flex items-center justify-center bg-[#229ED9] text-white shrink-0">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
+        </span>
+        <span>@yakubov_mvp</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ALL 200 QUESTIONS DATA (Index 0 is ALWAYS the correct answer originally)
+    // =========================================================================
+    const QUESTIONS = [
+      { q: "“Institutsional iqtisodiyot” fanining asosiy tadqiqot obyekti nimadan iborat?", o: ["Institutlarning iqtisodiy xatti-harakatlarga ta’siridan", "Ishlab chiqarish hajmining tarmoq bo‘yicha taqsimotidan", "Pul massasining iqtisodiyotdagi harakat yo‘nalishlaridan", "Iste’mol xarajatlarining tarkibiy o‘zgarishlaridan"] },
+      { q: "Institutsional iqtisodiyotning shakllanishida qaysi omil muhim ahamiyatga ega bo‘lgan?", o: ["Iqtisodiy jarayonlarda institutlar rolini o‘rganish zarurati", "Ishlab chiqarish hajmini statistik usulda hisoblash ehtiyoji", "Korxonalarda texnologik jarayonlarni standartlashtirish talabi", "Bozor narxlarining qisqa muddatli o‘zgarishini izohlash ehtiyoji"] },
+      { q: "Institutsionalizmning metodologik yondashuvi nimaga e’tibor qaratadi?", o: ["Iqtisodiy jarayonlarni institutsional muhit bilan bog‘liq holda o‘rganishga", "Iqtisodiy hodisalarni matematik tenglamalar orqali ifodalashga", "Korxonalar foydasini moliyaviy hisobotlar asosida aniqlashga", "Bozor talabining o‘zgarishini iste’mol hajmi orqali baholashga"] },
+      { q: "Institutsional iqtisodiyotda “institut” tushunchasi qanday mazmunni anglatadi?", o: ["Jamiyatdagi xatti-harakatlarni tartibga soluvchi qoidalar tizimini", "Muayyan sohada faoliyat yurituvchi xo‘jalik tashkilotini", "Iqtisodiy faoliyatni amalga oshiruvchi ishlab chiqarish korxonasini", "Bozor munosabatlarida qatnashuvchi iqtisodiy subyektni"] },
+      { q: "Neoinstitutsional nazariyaning asosiy xususiyati nimada namoyon bo‘ladi?", o: ["Institutlar va iqtisodiy tanlov o‘rtasidagi bog‘liqlikni tahlil qilishda", "Ishlab chiqarish omillarining texnik nisbatlarini aniqlashda", "Makroiqtisodiy ko‘rsatkichlarning statistik dinamikasini hisoblashda", "Tashqi savdo oqimlarining hududiy taqsimotini o‘rganishda"] },
+      { q: "Institutsional iqtisodiyotning rivojlanishida tranzaksiya xarajatlari tushunchasi qanday ahamiyatga ega?", o: ["Almashinuv jarayonidagi tashkiliy va axborot xarajatlarini tushuntiradi", "Ishlab chiqarishdagi texnologik xarajatlarning tarkibini ko‘rsatadi", "Korxonaning asosiy vositalarini baholash usulini belgilaydi", "Iste’molchilarning daromadlarini hisoblash mexanizmini ifodalaydi"] },
+      { q: "Institutsional nazariyalarda iqtisodiy qarorlar qanday muhitda shakllanadi?", o: ["Qoidalar, normalar va rag‘batlar mavjud bo‘lgan institutsional muhitda", "Ishlab chiqarish quvvatlari va texnologiyalar ta’siridagi iqtisodiy muhitda", "Narxlar va daromadlar o‘zgarishi bilan belgilanadigan bozor muhitida", "Pul va kredit ko‘rsatkichlari bilan tavsiflanadigan moliyaviy muhitda"] },
+      { q: "Institutsional iqtisodiyotning an’anaviy iqtisodiy nazariyadan muhim farqi nimada?", o: ["Iqtisodiy faoliyatda institutlarning rolini alohida tahlil qiladi", "Iqtisodiy o‘sishni ishlab chiqarish hajmi bilan baholashga ustuvorlik beradi", "Narxlarning shakllanishini talab va taklif asosida tushuntiradi", "Resurslardan foydalanish samaradorligini ishlab chiqarish orqali baholaydi"] },
+      { q: "“O‘zbekiston-2030” strategiyasi doirasidagi institutsional islohotlarni o‘rganishda asosiy e’tibor nimaga qaratiladi?", o: ["Davlat va jamiyat boshqaruvidagi institutsional o‘zgarishlarga", "Korxonalarning ishlab chiqarish xarajatlarini hisoblash jarayoniga", "Tashqi savdo operatsiyalarining moliyaviy natijalariga", "Aholining iste’mol xarajatlari tarkibidagi o‘zgarishlarga"] },
+      { q: "Institutsional nazariya iqtisodiy rivojlanishni tushuntirishda nimani hisobga oladi?", o: ["Institutlarning sifatini va ularning iqtisodiy rag‘batlarga ta’sirini", "Ishlab chiqarish vositalarining texnik holati va quvvatini", "Tovarlarning bozor narxi va iste’molchilar talabini", "Pul massasining hajmi va bank tizimining likvidligini"] },
+      { q: "Institutsional iqtisodiyotda iqtisodiy subyektlarning xatti-harakatlari nimaga bog‘liq?", o: ["Mavjud qoidalar, rag‘batlar, cheklovlar va axborotga", "Ishlab chiqarish texnologiyasi, kapital va mehnat nisbatlariga", "Mahsulot narxi, daromad va iste’mol hajmining o‘zgarishiga", "Tashqi savdo, valyuta kursi va eksport hajmining dinamikasiga"] },
+      { q: "Institutsionalizmning asosiy vazifalaridan biri qaysi?", o: ["Institutlarning iqtisodiy natijalar shakllanishidagi rolini aniqlash", "Korxonalarning ishlab chiqarish quvvatlarini texnik baholash", "Davlat byudjetining daromad va xarajatlarini hisoblash", "Aholi daromadlarining statistik tarkibini aniqlash"] },
+      { q: "Neoinstitutsional iqtisodiyotda iqtisodiy subyekt qanday tasavvur qilinadi?", o: ["Cheklangan axborot va xarajatlar sharoitida qaror qabul qiluvchi subyekt sifatida", "Barcha bozor ma’lumotlariga ega bo‘lgan mukammal qaror qabul qiluvchi sifatida", "Iqtisodiy muhitdan mustaqil ravishda faoliyat yurituvchi subyekt sifatida", "Davlat qarorlariga bevosita bog‘langan ishlab chiqaruvchi sifatida"] },
+      { q: "Institutsional iqtisodiyotda “qoidalar” tushunchasi qanday vazifani bajaradi?", o: ["Iqtisodiy subyektlarning xatti-harakatlari uchun chegaralarni belgilaydi", "Ishlab chiqarish hajmining texnologik me’yorlarini hisoblab beradi", "Korxonaning moliyaviy natijalarini avtomatik tarzda shakllantiradi", "Tovarlarning bozor qiymatini to‘g‘ridan-to‘g‘ri belgilab beradi"] },
+      { q: "Institutsional iqtisodiyotning amaliy ahamiyati nimada ko‘rinadi?", o: ["Iqtisodiy siyosat va islohotlarning institutsional shartlarini tahlil qilishda", "Korxonalarning ishlab chiqarish rejasini texnik jihatdan tuzishda", "Mahsulot tannarxini buxgalteriya usulida hisoblashda", "Iste’molchilar talabini reklama vositalari orqali shakllantirishda"] },
+      { q: "“Institut” va “norma” tushunchalari o‘rtasidagi asosiy bog‘liqlik nimada?", o: ["Normalar institutlarning xatti-harakatni tartibga soluvchi tarkibiy asosidir", "Normalar ishlab chiqarish texnologiyasini belgilovchi iqtisodiy resursdir", "Institutlar korxonaning moliyaviy natijasini ifodalovchi ko‘rsatkichdir", "Institutlar bozor narxlarini hisoblashda ishlatiladigan statistik vositadir"] },
+      { q: "Rasmiy institutlarga qaysi holat misol bo‘la oladi?", o: ["Qonunlar va huquqiy me’yorlar", "Jamiyatda shakllangan urf-odatlar", "Ijtimoiy munosabatlardagi an’analar", "Shaxslar o‘rtasidagi norasmiy kelishuvlar"] },
+      { q: "Norasmiy institutlarning shakllanishida qaysi omillar muhim?", o: ["An’ana, urf-odat, qadriyat va ijtimoiy tajriba", "Qonun, farmon, kodeks va ma’muriy qarorlar", "Korxona nizomi, shartnoma va ichki reglamentlar", "Soliq stavkasi, bojxona tartibi va litsenziya talablari"] },
+      { q: "Rasmiy va norasmiy institutlarning asosiy farqi nimada?", o: ["Ularning shakllanishi va amal qilish mexanizmlarida", "Ularning iqtisodiy subyektlar soniga ta’sir ko‘rsatishida", "Ularning ishlab chiqarish hajmini belgilash darajasida", "Ularning bozor narxlarini shakllantirishdagi ishtirokida"] },
+      { q: "Institutsional matritsa nimani ifodalaydi?", o: ["O‘zaro bog‘langan institutlar va normalar tizimini", "Mamlakat iqtisodiyotining tarmoqlar bo‘yicha tarkibini", "Korxonaning moliyaviy ko‘rsatkichlari o‘zgarish jadvalini", "Davlat byudjetining daromad va xarajatlar nisbatini"] },
+      { q: "Institutlarning jamiyat rivojlanishidagi asosiy vazifalaridan biri qaysi?", o: ["Xatti-harakatlar uchun barqaror qoidalar va kutilmalarni shakllantirish", "Korxonalarning ishlab chiqarish hajmini bevosita boshqarish", "Tovarlarning bozor narxlarini markazlashgan tarzda belgilash", "Aholining iste’mol xarajatlarini ma’muriy usulda taqsimlash"] },
+      { q: "Institutsional o‘zgarishlar deganda nima tushuniladi?", o: ["Amaldagi qoidalar va institutlarning o‘zgarish jarayoni", "Korxonalarning ishlab chiqarish quvvatlarini kengaytirish jarayoni", "Aholi daromadlarining tarmoqlar o‘rtasida qayta taqsimlanishi", "Tashqi savdo hajmining yillik o‘zgarish jarayoni"] },
+      { q: "Institutlarning o‘zaro bog‘liqligi qanday namoyon bo‘ladi?", o: ["Bir institutdagi o‘zgarish boshqa institutlarning faoliyatiga ta’sir qiladi", "Har bir institut boshqa tizimlardan mustaqil ravishda rivojlanadi", "Institutlar iqtisodiy jarayonlardan tashqari alohida faoliyat yuritadi", "Bir institutdagi o‘zgarish barcha bozor narxlarini tenglashtiradi"] },
+      { q: "Normaning iqtisodiy vazifasi nimadan iborat?", o: ["Kutiladigan xatti-harakatlarni tartibga solish va muvofiqlashtirish", "Ishlab chiqarishning texnik parametrlarini hisoblash", "Korxona daromadlarini moliyaviy hisobotda aks ettirish", "Tovarlarning iste’mol qiymatini aniqlash"] },
+      { q: "Institutlarning barqarorligi nimaga yordam beradi?", o: ["Iqtisodiy subyektlar uchun kutilmalarni nisbatan aniq shakllantirishga", "Barcha iqtisodiy qarorlarni markazlashgan tarzda qabul qilishga", "Tovarlar narxini barcha bozorlar uchun bir xil belgilashga", "Ishlab chiqarish hajmini iqtisodiy subyektlardan mustaqil aniqlashga"] },
+      { q: "Norasmiy normalarning iqtisodiy ahamiyati qaysi holatda ko‘rinadi?", o: ["Ishonch va hamkorlikni mustahkamlash orqali", "Soliq stavkalarini belgilash orqali", "Davlat byudjetini shakllantirish orqali", "Korxona balansini tasdiqlash orqali"] },
+      { q: "Institutlarning sifati iqtisodiy rivojlanishga qanday ta’sir qilishi mumkin?", o: ["Rag‘batlar va iqtisodiy munosabatlarning samaradorligini o‘zgartiradi", "Tabiiy resurslarning fizik hajmini bevosita oshiradi", "Ishlab chiqarish texnologiyasini avtomatik ravishda yangilaydi", "Aholining demografik tarkibini qisqa muddatda o‘zgartiradi"] },
+      { q: "Institutsional muhit tushunchasi nimani anglatadi?", o: ["Iqtisodiy faoliyat amalga oshadigan qoidalar va cheklovlar majmuini", "Korxonalarning ishlab chiqarish binolari va texnik vositalarini", "Mamlakatning tabiiy resurslari va geografik joylashuvini", "Aholining daromadlari va iste’mol xarajatlari tarkibini"] },
+      { q: "Institutlarning o‘zgarishiga qaysi omil ta’sir ko‘rsatishi mumkin?", o: ["Yangi texnologiyalar, manfaatlar va ijtimoiy ehtiyojlar", "Korxona omboridagi tayyor mahsulot hajmining o‘zgarishi", "Alohida mahsulot narxining qisqa muddatli tebranishi", "Bitta korxonaning ishlab chiqarish quvvatidan foydalanish darajasi"] },
+      { q: "Institutsional moslashuvning mazmuni nimadan iborat?", o: ["Institutlarning yangi sharoit va ehtiyojlarga moslashishidan", "Korxonalarning ishlab chiqarish hajmini doimiy oshirishidan", "Tovarlar narxining davlat tomonidan qayta ko‘rib chiqilishidan", "Aholi daromadlarining yangi soliqlar orqali taqsimlanishidan"] },
+      { q: "O‘yinlar nazariyasining asosiy predmeti nimadan iborat?", o: ["Strategik o‘zaro ta’sirni o‘rganishdan", "Ishlab chiqarish xarajatlarini hisoblashdan", "Tovarlarning bozor qiymatini aniqlashdan", "Korxona foydasini taqsimlashdan"] },
+      { q: "O‘yinlar nazariyasida “o‘yinchi” tushunchasi nimani bildiradi?", o: ["Qaror qabul qiluvchi strategik ishtirokchini", "Ishlab chiqarish jarayonidagi texnologik vositani", "Bozorda shakllanadigan narx ko‘rsatkichini", "Iqtisodiy jarayonda ishlatiladigan resurs turini"] },
+      { q: "Strategiya tushunchasi o‘yinlar nazariyasida nimani anglatadi?", o: ["Ishtirokchining mumkin bo‘lgan vaziyatlardagi harakatlar rejasini", "Korxonaning bir yilga mo‘ljallangan moliyaviy hisobotini", "Davlatning iqtisodiy rivojlanish bo‘yicha statistik prognozini", "Bozorning mahsulotlar bo‘yicha umumiy talab hajmini"] },
+      { q: "To‘lov funksiyasi nimani ifodalaydi?", o: ["Strategiyalar natijasida ishtirokchi oladigan natijani", "Korxonaning mahsulot ishlab chiqarish tannarxini", "Davlatning iqtisodiy siyosat uchun ajratgan mablag‘larini", "Iste’molchining mahsulot sotib olish uchun sarflagan daromadini"] },
+      { q: "Nash muvozanati qanday holatni bildiradi?", o: ["Bir tomon strategiyasini o‘zgartirib, o‘z natijasini yaxshilay olmaydigan holatni", "Barcha ishtirokchilar teng daromadga ega bo‘ladigan holatni", "O‘yinchilar bir xil strategiyani tanlaydigan holatni", "Har bir ishtirokchi qarorni boshqalardan mustaqil qabul qiladigan holatni"] },
+      { q: "Dominant strategiya nima?", o: ["Boshqa tomonning tanlovidan qat’i nazar maqbul natija beruvchi strategiya", "O‘yin davomida eng ko‘p marta takrorlanadigan strategiya", "Barcha ishtirokchilar tomonidan birgalikda tanlanadigan strategiya", "O‘yin yakunida eng katta xarajatni keltirib chiqaradigan strategiya"] },
+      { q: "Mahbuslar dilemmasida asosiy muammo nimada namoyon bo‘ladi?", o: ["Individual manfaatlar hamkorlik uchun maqbul natijaga zid kelishi mumkin", "Ishtirokchilar o‘z strategiyalarini oldindan belgilay olmaydi", "O‘yinchilar o‘rtasida strategik o‘zaro ta’sir mavjud bo‘lmaydi", "Har bir ishtirokchi barcha mumkin bo‘lgan natijalarni bilmaydi"] },
+      { q: "Kooperativ o‘yinlarning asosiy xususiyati nimada?", o: ["Ishtirokchilar kelishuv asosida birgalikdagi strategiyani shakllantirishi mumkin", "Ishtirokchilar o‘z qarorlarini boshqa tomonlardan yashiradi", "Har bir ishtirokchi mustaqil ravishda bir xil strategiyani tanlaydi", "O‘yin natijasi barcha ishtirokchilar uchun oldindan belgilanadi"] },
+      { q: "Nokooperativ o‘yinlarda ishtirokchilar qanday harakat qiladi?", o: ["Qarorlarni o‘z manfaatlarini hisobga olgan holda mustaqil tanlaydi", "Strategiyalarni yagona markaz tomonidan birgalikda belgilaydi", "Barcha qarorlarni oldindan kelishilgan shartnoma asosida amalga oshiradi", "Natijalarni davlat tomonidan belgilangan qoidalarga muvofiq taqsimlaydi"] },
+      { q: "Strategik o‘zaro ta’sirning asosiy belgisi qaysi?", o: ["Bir ishtirokchining natijasi boshqalarning qarorlariga bog‘liq bo‘ladi", "Har bir ishtirokchi iqtisodiy muhitdan mustaqil qaror qabul qiladi", "O‘yinchilar uchun barcha strategiyalar bir xil natija beradi", "Qarorlarning natijasi tashqi sharoitlardan ta’sirlanmaydi"] },
+      { q: "Takroriy o‘yinlar nimani tahlil qilish imkonini beradi?", o: ["Uzoq muddatli hamkorlik va ishonch shakllanishini", "Bitta qarorning qisqa muddatli moliyaviy natijasini", "Bir martalik savdo operatsiyasining texnik xarajatlarini", "Korxona ishlab chiqarish quvvatining fizik hajmini"] },
+      { q: "Aralash strategiya nimani anglatadi?", o: ["Turli strategiyalarni muayyan ehtimollar bilan tanlashni", "Barcha strategiyalarni bir vaqtning o‘zida qo‘llashni", "Bir strategiyani barcha vaziyatlarda o‘zgarmas saqlashni", "Qarorlarni boshqa o‘yinchilar bilan kelishib qabul qilishni"] },
+      { q: "O‘yinlar nazariyasi iqtisodiy institutlarni o‘rganishda nima uchun muhim?", o: ["Strategik xatti-harakatlar va hamkorlik mexanizmlarini tushuntiradi", "Ishlab chiqarish texnologiyasining texnik samaradorligini hisoblaydi", "Tovarlarning fizik xususiyatlarini bozor orqali aniqlaydi", "Korxonalarning buxgalteriya balansini shakllantiradi"] },
+      { q: "Muvozanat tushunchasi o‘yinlar nazariyasida nimani bildiradi?", o: ["Ishtirokchilarning strategiyalari o‘zaro barqaror holatni hosil qilishini", "Barcha o‘yinchilarning iqtisodiy resurslari tenglashishini", "Strategiyalar sonining o‘yinchilar soniga mos kelishini", "O‘yin davomida barcha qarorlarning bir xil bo‘lishini"] },
+      { q: "O‘yinlar nazariyasida axborotning ahamiyati nimada?", o: ["Ishtirokchilarning strategiya tanlovi va kutilmalariga ta’sir qiladi", "Ishlab chiqarish xarajatlarining fizik hajmini bevosita belgilaydi", "Tovarlarning iste’mol qiymatini avtomatik ravishda oshiradi", "Korxonaning huquqiy shaklini iqtisodiy muhitdan mustaqil belgilaydi"] },
+      { q: "Transaksiya tushunchasi iqtisodiyotda nimani anglatadi?", o: ["Resurslar va huquqlar almashinuvi bilan bog‘liq kelishuvni", "Mahsulot ishlab chiqarishdagi texnologik jarayonni", "Korxona ichidagi mehnat taqsimoti jarayonini", "Tovarlarning iste’mol uchun fizik o‘zgarish jarayonini"] },
+      { q: "Transaksiya xarajatlari nimani ifodalaydi?", o: ["Almashinuvni tashkil etish, axborot olish va nazorat qilish sarflarini", "Mahsulot ishlab chiqarishda xomashyo va materiallar sarfini", "Ishlab chiqarish uskunalarining eskirish qiymatini", "Korxonaning xodimlarga to‘laydigan mehnat haqini"] },
+      { q: "Axborot izlash xarajatlari qaysi jarayon bilan bog‘liq?", o: ["Hamkor, narx va shartlar haqida ma’lumot olish bilan", "Mahsulot ishlab chiqarish texnologiyasini yangilash bilan", "Korxonaning asosiy vositalarini ta’mirlash bilan", "Ishchilarning mehnat unumdorligini oshirish bilan"] },
+      { q: "Muzokara xarajatlari qanday xarajatlar tarkibiga kiradi?", o: ["Kelishuv shartlarini ishlab chiqish va kelishish sarflariga", "Mahsulotni omborga joylashtirish va saqlash sarflariga", "Ishlab chiqarish uskunalarini xarid qilish sarflariga", "Tayyor mahsulotni transport vositasida tashish sarflariga"] },
+      { q: "Shartnoma bajarilishini nazorat qilish nima uchun zarur?", o: ["Tomonlarning kelishilgan majburiyatlarga rioya etishini ta’minlash uchun", "Korxonaning ishlab chiqarish quvvatini aniqlash uchun", "Tovarlarning bozor narxini davlat tomonidan belgilash uchun", "Mahsulot ishlab chiqarish texnologiyasini tanlash uchun"] },
+      { q: "Kouz yondashuvida tranzaksiya xarajatlari qanday ahamiyatga ega?", o: ["Tashkilot shakli va bozor orqali almashinuvni tanlashga ta’sir qiladi", "Ishlab chiqarish hajmini texnologik jihatdan avtomatik belgilaydi", "Korxonaning barcha moliyaviy xarajatlarini almashtiradi", "Tovarlarning iste’mol qiymatini bevosita shakllantiradi"] },
+      { q: "Uilyamson tranzaksiya xarajatlarini tahlil qilishda nimaga e’tibor beradi?", o: ["Aktivlarning maxsusligi, noaniqlik va tranzaksiyalar takrorlanishiga", "Ishlab chiqarish hajmi, mehnat unumdorligi va kapital rentabelligiga", "Narxlar darajasi, inflyatsiya va pul massasining o‘zgarishiga", "Eksport hajmi, import tarkibi va valyuta kursining dinamikasiga"] },
+      { q: "Aktivlarning maxsusligi nimani anglatadi?", o: ["Resursning muayyan foydalanish turiga yuqori darajada bog‘langanligini", "Resursning barcha sohalarda bir xil samarada ishlatilishini", "Kapitalning qisqa muddatda to‘liq likvid shaklga o‘tishini", "Ishlab chiqarish vositasining bozorda talab qilinmasligini"] },
+      { q: "Noaniqlik tranzaksiya xarajatlariga qanday ta’sir ko‘rsatishi mumkin?", o: ["Kelishuvlarni nazorat qilish va moslashtirish ehtiyojini kuchaytiradi", "Shartnoma tuzish jarayonini avtomatik ravishda soddalashtiradi", "Barcha iqtisodiy subyektlar uchun bir xil natija yaratadi", "Bozor ishtirokchilarining axborotga bo‘lgan ehtiyojini kamaytiradi"] },
+      { q: "Transformatsiya xarajatlari nimani anglatadi?", o: ["Resurslarni mahsulot yoki xizmatga aylantirish jarayonidagi xarajatlarni", "Bozor ishtirokchilari o‘rtasidagi shartnoma tuzish sarflarini", "Hamkorlar haqida axborot yig‘ish bilan bog‘liq xarajatlarni", "Shartnoma bajarilishini nazorat qilish uchun ketgan mablag‘larni"] },
+      { q: "Nort yondashuvida institutlar iqtisodiy faoliyatga qanday ta’sir qiladi?", o: ["Institutlar iqtisodiy rag‘batlar va tranzaksiya xarajatlarini shakllantiradi", "Institutlar ishlab chiqarish texnologiyasini bevosita boshqaradi", "Institutlar korxonalarning mahsulot hajmini avtomatik belgilaydi", "Institutlar bozor talabini matematik jihatdan hisoblab beradi"] },
+      { q: "Tranzaksiya xarajatlarini optimallashtirishning asosiy maqsadi nima?", o: ["Almashinuvni tashkil etish samaradorligini oshirish", "Ishlab chiqarish hajmini resurslardan mustaqil ravishda kengaytirish", "Mahsulot tannarxini barcha korxonalar uchun tenglashtirish", "Korxonalarning tashkiliy shaklini davlat tomonidan bir xil belgilash"] },
+      { q: "Bozor va tashkilot o‘rtasidagi tanlov nimaga bog‘liq bo‘lishi mumkin?", o: ["Almashinuv va boshqaruv xarajatlarining nisbiy darajasiga", "Korxonaning geografik joylashuvi va bino maydoniga", "Ishchilarning umumiy soni va ishlab chiqarish smenalariga", "Mahsulotning fizik hajmi va qadoqlash shakliga"] },
+      { q: "Tranzaksiya xarajatlari kamayishi iqtisodiy natijaga qanday ta’sir qiladi?", o: ["Almashinuv samaradorligi va iqtisodiy hamkorlik imkoniyatlarini oshiradi", "Ishlab chiqarish texnologiyasining barcha parametrlarini o‘zgartiradi", "Korxonaning barcha xarajatlarini avtomatik ravishda yo‘q qiladi", "Bozor talabini ishlab chiqaruvchilar uchun oldindan belgilab beradi"] },
+      { q: "Shartnoma munosabatlarida opportunistik xatti-harakat nimani anglatadi?", o: ["Shaxsiy manfaat uchun kelishuv shartlaridan strategik foydalanishni", "Tomonlarning majburiyatlarini o‘zaro teng ravishda bajarishini", "Shartnoma shartlarini oldindan belgilangan tartibda bajarishni", "Hamkorlik natijalarini tomonlar o‘rtasida teng taqsimlashni"] },
+      { q: "Xufyona iqtisodiyot tushunchasi nimani anglatadi?", o: ["Rasmiy institutsional nazorat doirasidan chetda amalga oshiriladigan faoliyatni", "Davlat tomonidan qonuniy tartibda qo‘llab-quvvatlanadigan ishlab chiqarishni", "Korxonalarning moliyaviy hisobotda aks ettirilgan faoliyatini", "Rasmiy shartnomalar asosida amalga oshiriladigan bozor operatsiyalarini"] },
+      { q: "Xufyona iqtisodiyotning shakllanishiga qanday omil ta’sir qilishi mumkin?", o: ["Rasmiy faoliyatning yuqori xarajatlari va ortiqcha cheklovlar", "Huquqiy institutlarning barqarorligi va ishonch darajasining ortishi", "Shartnoma ijrosini ta’minlash mexanizmlarining takomillashuvi", "Rasmiy bozor infratuzilmasining rivojlanishi va ochiqlikning kuchayishi"] },
+      { q: "Xufyona iqtisodiyotning institutsional jihatdan o‘rganilishi nimani anglatadi?", o: ["Uning paydo bo‘lishini qoidalar, rag‘batlar va cheklovlar bilan bog‘lashni", "Uning hajmini ishlab chiqarishning umumiy qiymati bilan tenglashtirishni", "Uning faoliyatini rasmiy iqtisodiyotdan mustaqil jarayon sifatida baholashni", "Uning shakllanishini tabiiy resurslar miqdori bilan izohlashni"] },
+      { q: "Xufyona bozorning institutsional tizim sifatidagi xususiyati nimada?", o: ["Norasmiy qoidalar va o‘zaro kelishuvlar orqali munosabatlar shakllanishida", "Barcha operatsiyalar davlat tomonidan oldindan nazorat qilinishida", "Iqtisodiy subyektlarning rasmiy shartnomalarga to‘liq tayanishida", "Bozor munosabatlarining qonuniy institutlar orqali boshqarilishida"] },
+      { q: "Xufyona iqtisodiyotni baholashda qaysi yondashuv qo‘llanilishi mumkin?", o: ["Bilvosita ko‘rsatkichlar va statistik usullar asosida baholash", "Korxonalarning rasmiy moliyaviy hisobotlarini jamlash orqali baholash", "Davlat tashkilotlari sonini hisoblash orqali iqtisodiy hajmni aniqlash", "Eksport hajmini ichki ishlab chiqarish ko‘rsatkichi sifatida qabul qilish"] },
+      { q: "Xufyona iqtisodiyotning rivojlanishi institutsional muhitga qanday ta’sir qilishi mumkin?", o: ["Rasmiy institutlarga ishonch va qonunlarga rioya qilish rag‘batlarini o‘zgartiradi", "Ishlab chiqarish texnologiyasining texnik parametrlarini bevosita o‘zgartiradi", "Tabiiy resurslarning fizik hajmini iqtisodiy faoliyatdan mustaqil belgilaydi", "Korxonalarning mahsulot assortimentini avtomatik ravishda kengaytiradi"] },
+      { q: "Xufyona iqtisodiyotda norasmiy kelishuvlarning roli nimada?", o: ["Ishtirokchilar o‘rtasidagi munosabatlarni tartibga solishda", "Davlat byudjeti daromadlarini rasmiy shakllantirishda", "Korxona moliyaviy hisobotlarini tasdiqlashda", "Qonunchilik hujjatlarini ishlab chiqishda"] },
+      { q: "Xufyona iqtisodiyotning yuqori darajasi qanday oqibatga olib kelishi mumkin?", o: ["Soliq bazasi qisqarishi va rasmiy institutlarga bosim kuchayishi mumkin", "Huquqiy institutlarga ishonchning avtomatik ravishda ortishi mumkin", "Rasmiy shartnomalar ijrosining barqarorligi oshishi mumkin", "Davlat xizmatlarining moliyalashtirilishi kengayishi mumkin"] },
+      { q: "Xufyona faoliyatni kamaytirishda institutsional yondashuv nimaga urg‘u beradi?", o: ["Rasmiy faoliyatning rag‘batlarini yaxshilash va xarajatlarini kamaytirishga", "Nazorat mexanizmlarini iqtisodiy sharoitlardan mustaqil kuchaytirishga", "Barcha norasmiy munosabatlarni bir xil huquqiy mexanizmga o‘tkazishga", "Bozor ishtirokchilarining iqtisodiy manfaatlarini cheklashga"] },
+      { q: "Xufyona iqtisodiyot va rasmiy iqtisodiyot o‘rtasidagi bog‘liqlik qanday?", o: ["Ular bir xil institutsional muhitda o‘zaro ta’sirlashishi mumkin", "Ular iqtisodiy jarayonlarda bir-biridan to‘liq ajralgan holda mavjud bo‘ladi", "Rasmiy iqtisodiyot xufyona faoliyatdan hech qanday ta’sir olmaydi", "Xufyona iqtisodiyot rasmiy institutlarning shakllanishiga ta’sir qilmaydi"] },
+      { q: "Xufyona iqtisodiyotning institutsional sabablari qatoriga nima kiradi?", o: ["Yuqori tranzaksiya xarajatlari va zaif institutlar", "Rivojlangan huquqiy tizim va yuqori shaffoflik", "Barqaror shartnomalar va samarali sud mexanizmlari", "Raqobatning rivojlanishi va axborotning ochiqligi"] },
+      { q: "Xufyona iqtisodiyotda ishonch qanday rol o‘ynashi mumkin?", o: ["Norasmiy kelishuvlarni amalga oshirish imkoniyatini kuchaytiradi", "Rasmiy qonunlarning iqtisodiy ahamiyatini avtomatik oshiradi", "Barcha iqtisodiy operatsiyalarni davlat nazoratiga o‘tkazadi", "Shartnoma xarajatlarini barcha holatlarda bir xil darajaga tushiradi"] },
+      { q: "Xufyona iqtisodiy faoliyatni aniqlash nima uchun murakkab?", o: ["Faoliyatning bir qismi rasmiy statistikada aks etmasligi mumkin", "Barcha iqtisodiy operatsiyalar yagona davlat reyestrida qayd etiladi", "Xufyona faoliyat ishtirokchilari o‘z operatsiyalarini ochiq e’lon qiladi", "Norasmiy bozorlarning barcha ko‘rsatkichlari rasmiy hisobotlarda mavjud"] },
+      { q: "Xufyona iqtisodiyotning institutsional nazariyasida rag‘batlar nima uchun muhim?", o: ["Subyektlarning rasmiy yoki norasmiy faoliyatni tanlashiga ta’sir qiladi", "Ishlab chiqarish texnologiyasini korxonalardan mustaqil belgilaydi", "Tovarlarning fizik sifatini avtomatik ravishda o‘zgartiradi", "Iste’molchilar sonini bozor sharoitidan mustaqil ravishda aniqlaydi"] },
+      { q: "Xufyona iqtisodiyotni qisqartirishning institutsional sharti qaysi?", o: ["Huquqiy tizim samaradorligi va rasmiy faoliyat jozibadorligini oshirish", "Iqtisodiy subyektlar faoliyatini tartibga solishni keskin murakkablashtirish", "Bozor ishtirokchilari o‘rtasidagi axborot almashinuvini cheklash", "Rasmiy iqtisodiyotdagi shartnoma xarajatlarini oshirish"] },
+      { q: "Iqtisodiyot konstitutsiyasi tushunchasi nimani anglatadi?", o: ["Iqtisodiy faoliyatning asosiy institutsional qoidalarini belgilovchi tizimni", "Davlatning yillik ishlab chiqarish rejasini ifodalovchi hujjatni", "Korxonalarning ichki boshqaruv tartibini belgilovchi nizomni", "Bozor narxlarini shakllantirish mexanizmini ifodalovchi jadvalni"] },
+      { q: "Buyruqbozlik iqtisodiyotining asosiy institutsional belgisi qaysi?", o: ["Resurslar va qarorlarning markazlashgan tarzda taqsimlanishi", "Ishlab chiqarish qarorlarining iste’molchilar talabiga moslashuvi", "Xususiy shartnomalarning bozor orqali erkin shakllanishi", "Raqobat asosida resurslarning iqtisodiy subyektlar o‘rtasida taqsimlanishi"] },
+      { q: "Bozor iqtisodiyoti normalarining muhim xususiyati nimada?", o: ["Xususiy mulk, shartnoma erkinligi va raqobatning mavjudligida", "Resurslar markaziy reja asosida taqsimlanishida", "Ishlab chiqarish hajmining ma’muriy topshiriqlar orqali belgilanishida", "Narxlarning barcha tarmoqlarda davlat tomonidan bir xil belgilanishingida"] },
+      { q: "Rejali iqtisodiyotda iqtisodiy qarorlar asosan qanday shakllanadi?", o: ["Markaziy rejalashtirish va ma’muriy topshiriqlar orqali", "Mustaqil korxonalar o‘rtasidagi erkin shartnomalar orqali", "Iste’molchilarning bozor signallari va raqobat orqali", "Xususiy mulkdorlarning individual investitsiya qarorlari orqali"] },
+      { q: "Bozor instituti iqtisodiy subyektlarga qanday imkoniyat beradi?", o: ["Narx signallari va raqobat orqali qarorlarni muvofiqlashtirishga", "Ishlab chiqarish hajmini markaziy organ topshirig‘i asosida belgilashga", "Resurslardan foydalanishni davlat rejasiga muvofiq tashkil etishga", "Barcha iqtisodiy qarorlarni ma’muriy tartibda kelishishga"] },
+      { q: "Buyruqbozlik iqtisodiyotida narxlarning roli qanday?", o: ["Narxlar ko‘pincha ma’muriy qarorlar orqali shakllantiriladi", "Narxlar iste’molchilar va ishlab chiqaruvchilarning erkin tanlovi orqali shakllanadi", "Narxlar barcha holatlarda xalqaro bozor tomonidan belgilanadi", "Narxlar korxonalar o‘rtasidagi individual shartnomalar asosida shakllanadi"] },
+      { q: "Bozor instituti rivojlanishi uchun qaysi shart muhim?", o: ["Mulk huquqlarining himoyasi va shartnomalar ijrosining ta’minlanishi", "Ishlab chiqarish qarorlarining markaziy reja asosida belgilanashi", "Narxlarning davlat tomonidan doimiy ravishda boshqarilishi", "Korxonalar faoliyatining ma’muriy topshiriqlar bilan cheklanishi"] },
+      { q: "Rejali va bozor iqtisodiyoti institutlari o‘rtasidagi asosiy farq nimada?", o: ["Resurslarni muvofiqlashtirish mexanizmlarida", "Ishlab chiqarish vositalarining fizik hajmida", "Aholining umumiy soni va demografik tarkibida", "Mamlakat hududining geografik joylashuvida"] },
+      { q: "Iqtisodiyot konstitutsiyasida mulk huquqlarining aniqligi nima uchun muhim?", o: ["Iqtisodiy subyektlarning rag‘batlari va qarorlariga ta’sir qiladi", "Davlat hududining iqtisodiy chegaralarini belgilaydi", "Mahsulotning texnologik tarkibini ishlab chiqaruvchiga ko‘rsatadi", "Aholining iste’mol hajmini ma’muriy tartibda aniqlaydi"] },
+      { q: "Bozor normalari shartnomaviy munosabatlarga qanday ta’sir qiladi?", o: ["Tomonlar o‘rtasidagi almashinuv qoidalarini belgilaydi", "Korxonaning ishlab chiqarish texnologiyasini bevosita boshqaradi", "Mahsulotning fizik xususiyatlarini qonuniy ravishda belgilaydi", "Ishlab chiqarish quvvatining texnik chegaralarini aniqlaydi"] },
+      { q: "Rejali iqtisodiyotda korxonaning qaror qabul qilish imkoniyati qanday bo‘ladi?", o: ["Markaziy topshiriqlar va mavjud vakolatlar bilan cheklanadi", "Bozor talabiga qarab to‘liq erkin shakllanadi", "Iste’molchilar bilan individual shartnomalar orqali belgilanadi", "Raqobatchilar qaroridan mustaqil ravishda bozor orqali shakllanadi"] },
+      { q: "Bozor institutining samaradorligi ko‘p jihatdan nimaga bog‘liq?", o: ["Huquqiy muhit, raqobat va shartnoma ijrosiga", "Markaziy rejalashtirishning ma’muriy darajasiga", "Korxonalar sonining mutlaq hajmiga", "Davlat tashkilotlari tarkibining kengligiga"] },
+      { q: "Buyruqbozlik tizimida rag‘batlar qanday shakllanishi mumkin?", o: ["Reja ko‘rsatkichlari va ma’muriy mukofotlar orqali", "Bozor narxlari va iste’molchi tanlovi orqali", "Raqobatchilar o‘rtasidagi shartnoma shartlari orqali", "Xususiy investorlarning mustaqil qarorlari orqali"] },
+      { q: "Bozor institutining muhim elementi qaysi?", o: ["Raqobat va erkin almashinuv qoidalari", "Markaziy ishlab chiqarish topshiriqlari", "Resurslarni ma’muriy taqsimlash mexanizmi", "Korxonalarga beriladigan ishlab chiqarish kvotalari"] },
+      { q: "Reja institutining ustuvorligi qanday natija yaratishi mumkin?", o: ["Iqtisodiy qarorlarning markazlashuvini kuchaytiradi", "Narx signallarining bozor orqali shakllanishini kengaytiradi", "Xususiy shartnoma erkinligini avtomatik oshiradi", "Korxonalar o‘rtasidagi raqobatni bozor talabiga bog‘laydi"] },
+      { q: "Mulk huquqlari nazariyasining asosiy predmeti nimadan iborat?", o: ["Resurslardan foydalanish va ularni tasarruf etish huquqlarini tahlil qilishdan", "Korxonalarning ishlab chiqarish texnologiyasini o‘rganishdan", "Tovarlarning bozor narxlarini statistik baholashdan", "Davlat byudjeti xarajatlarini tarmoqlar bo‘yicha taqsimlashdan"] },
+      { q: "Mulk huquqi tushunchasi iqtisodiyotda nimani belgilaydi?", o: ["Resursdan foydalanish, daromad olish va uni tasarruf etish imkoniyatlarini", "Mahsulot ishlab chiqarishning texnologik ketma-ketligini", "Korxona xodimlarining mehnat unumdorligi darajasini", "Bozor talabining mavsumiy o‘zgarishlarini"] },
+      { q: "Mulk huquqlarining aniq belgilanishi qanday natija berishi mumkin?", o: ["Resurslardan foydalanish rag‘batlarini kuchaytiradi", "Ishlab chiqarish texnologiyasini avtomatik ravishda yangilaydi", "Barcha bozor narxlarini bir xil darajaga keltiradi", "Korxonalar sonini davlat tomonidan belgilangan darajaga olib keladi"] },
+      { q: "Mulk huquqlarining tarkibiy elementlaridan biri qaysi?", o: ["Resursdan foydalanish va undan daromad olish huquqi", "Mahsulotning texnik standartlarini ishlab chiqish vakolati", "Bozor talabining umumiy hajmini belgilash huquqi", "Davlatning makroiqtisodiy siyosatini shakllantirish vakolati"] },
+      { q: "Mulkchilik munosabatlari nimani ifodalaydi?", o: ["Resurslar ustidan huquqlarni taqsimlash va amalga oshirish munosabatlarini", "Korxonalarning ishlab chiqarish xarajatlarini hisoblash munosabatlarini", "Tovarlarning iste’mol qiymatini aniqlash jarayonini", "Davlat byudjetining daromadlarini shakllantirish jarayonini"] },
+      { q: "Xususiy mulk institutining muhim xususiyati nimada?", o: ["Mulk egasining undan foydalanish va tasarruf etish huquqi mavjudligida", "Resurslarning barcha subyektlar o‘rtasida teng taqsimlanishida", "Mulkdan foydalanish qarorlarining davlat tomonidan qabul qilinishida", "Daromadlarning barcha iqtisodiy subyektlar o‘rtasida taqsimlanishida"] },
+      { q: "Mulk huquqlarini taqsimlash iqtisodiy samaradorlikka qanday ta’sir qiladi?", o: ["Subyektlarning resurslardan foydalanish rag‘batlarini o‘zgartiradi", "Tabiiy resurslarning fizik hajmini ko‘paytiradi", "Mahsulotlarning texnik sifatini avtomatik ravishda oshiradi", "Aholining umumiy daromadini bevosita belgilab beradi"] },
+      { q: "Mulk huquqlarining himoyasi nima uchun muhim?", o: ["Investitsiya va uzoq muddatli foydalanish rag‘batlarini qo‘llab-quvvatlaydi", "Bozor narxlarini davlat tomonidan belgilashni osonlashtiradi", "Korxonalar o‘rtasidagi barcha raqobatni bartaraf etadi", "Ishlab chiqarish hajmini texnologiyadan mustaqil oshiradi"] },
+      { q: "Umumiy mulk resurslaridan foydalanishda qanday muammo yuzaga kelishi mumkin?", o: ["Resursdan ortiqcha foydalanish xavfi paydo bo‘lishi mumkin", "Resursga bo‘lgan talabning doimiy ravishda yo‘qolishi mumkin", "Mulk huquqlarining avtomatik ravishda kuchayishi mumkin", "Resursdan foydalanish xarajatlarining nolga tushishi mumkin"] },
+      { q: "Mulk huquqlarini iqtisodiy tahlil qilishda “huquqlar dastasi” nimani bildiradi?", o: ["Mulk bilan bog‘liq turli huquqlarning majmuini", "Bir korxonadagi barcha mulk obyektlarining ro‘yxatini", "Davlat mulkining tarmoqlar bo‘yicha taqsimlanish jadvalini", "Korxonaning asosiy vositalari bo‘yicha buxgalteriya ma’lumotlarini"] },
+      { q: "Mulkchilikning tarixiy shakllari nima bilan farqlanadi?", o: ["Mulk ustidan huquqlarni tashkil etish va taqsimlash usuli bilan", "Ishlab chiqarish texnologiyalarining barcha xususiyatlari bilan", "Iqtisodiy subyektlarning geografik joylashuvi bilan", "Aholining demografik tarkibining o‘zgarishi bilan"] },
+      { q: "Mulk huquqlari nazariyasida eksklyuzivlik nimani anglatadi?", o: ["Resursdan foydalanishni boshqarish huquqining muayyan subyektga tegishliligini", "Resursdan barcha shaxslarning teng foydalanish imkoniyatini", "Resursning bozor qiymati davlat tomonidan belgilanishini", "Resursdan foydalanishning texnologik jihatdan cheklanganligini"] },
+      { q: "Mulk huquqlarining zaif himoyasi qanday oqibat keltirishi mumkin?", o: ["Investitsiya va resurslarni samarali boshqarish rag‘batlarini susaytiradi", "Shartnoma munosabatlarining barqarorligini avtomatik oshiradi", "Iqtisodiy subyektlar o‘rtasidagi ishonchni kuchaytiradi", "Resurslardan foydalanish samaradorligini doimiy ravishda oshiradi"] },
+      { q: "Mulk huquqlarining transferi nimani anglatadi?", o: ["Mulk bilan bog‘liq huquqlarning boshqa subyektga o‘tishini", "Mahsulotning bir korxonadan ikkinchisiga fizik ko‘chirilishini", "Ishlab chiqarish texnologiyasining yangi usulga o‘tishini", "Korxonaning yangi hududda ishlab chiqarishni boshlashini"] },
+      { q: "Mulk huquqlarini taqsimlashda asosiy masala nima?", o: ["Huquqlarning kimga tegishli ekanini va qanday amalga oshirilishini aniqlash", "Korxonaning mahsulot assortimentini kengaytirish yo‘llarini belgilash", "Ishlab chiqarish xarajatlarini tarmoqlar bo‘yicha taqsimlash", "Bozor talabining kelajakdagi hajmini statistik usulda aniqlash"] },
+      { q: "Shartnoma tushunchasi iqtisodiyotda nimani anglatadi?", o: ["Tomonlarning huquq va majburiyatlarini belgilovchi kelishuvni", "Korxonaning ishlab chiqarish faoliyatini ifodalovchi biznes-rejani", "Davlatning iqtisodiy siyosatini belgilovchi strategik hujjatni", "Bozor talabini aniqlash uchun tuziladigan statistik hisobotni"] },
+      { q: "Shartnomalarning iqtisodiy vazifasi nimadan iborat?", o: ["Tomonlar o‘rtasidagi kelishuv va majburiyatlarni tartibga solishdan", "Ishlab chiqarish texnologiyasini korxonalar uchun bir xil belgilashdan", "Mahsulot narxini davlat tomonidan avtomatik shakllantirishdan", "Iste’molchilarning daromadini bozor sharoitidan mustaqil aniqlashdan"] },
+      { q: "Sotish shartnomasining asosiy mazmuni nimaga bog‘liq?", o: ["Tovar yoki mulkni topshirish va uning haqini to‘lash majburiyatlariga", "Ishchi xodimning tashkilotdagi mehnat vazifalariga", "Korxonaning davlat oldidagi soliq majburiyatlariga", "Tashkilotning ichki boshqaruv tuzilmasini shakllantirishga"] },
+      { q: "Yollash shartnomasining asosiy xususiyati qaysi?", o: ["Mehnat yoki xizmatdan foydalanish shartlari tomonlar o‘rtasida belgilanadi", "Mulk obyektining egalik huquqi avtomatik ravishda boshqa tomonga o‘tadi", "Korxonaning barcha moliyaviy majburiyatlari bekor qilinadi", "Tovar narxi davlat tomonidan oldindan belgilangan tartibda shakllanadi"] },
+      { q: "Shartnomadagi majburiyatlarning aniq belgilanishi nima uchun muhim?", o: ["Tomonlarning kutilmalari va javobgarlik chegaralarini aniqlashtiradi", "Mahsulotning texnik parametrlarini bozor talabidan mustaqil belgilaydi", "Korxonaning barcha xarajatlarini oldindan aniq hisoblab beradi", "Iqtisodiy subyektlar sonini huquqiy jihatdan cheklaydi"] },
+      { q: "To‘liq shartnoma tushunchasi nimani anglatadi?", o: ["Mumkin bo‘lgan holatlar va tomonlarning harakatlari batafsil belgilangan kelishuvni", "Tomonlar o‘rtasida hech qanday majburiyat belgilanmagan kelishuvni", "Barcha iqtisodiy xavflarni davlat zimmasiga yuklaydigan kelishuvni", "Shartlari faqat og‘zaki tarzda ifodalangan kelishuvni"] },
+      { q: "To‘liq bo‘lmagan shartnomalar nima sababdan yuzaga kelishi mumkin?", o: ["Kelajakdagi barcha holatlarni oldindan belgilash qiyinligi sababli", "Tomonlarning o‘zaro kelishuvga ehtiyoji mavjud emasligi sababli", "Barcha iqtisodiy axborot tomonlar uchun ochiq bo‘lgani sababli", "Shartnoma predmetining iqtisodiy qiymati mavjud emasligi sababli"] },
+      { q: "Tashkilot va institut o‘rtasidagi farq nimada?", o: ["Institutlar qoidalarni, tashkilotlar esa bu qoidalar doirasida faoliyat yurituvchi subyektlarni ifodalaydi", "Institutlar korxonalarni, tashkilotlar esa faqat iqtisodiy normalarni anglatadi", "Institutlar ishlab chiqarish vositalarini, tashkilotlar esa bozor narxlarini bildiradi", "Institutlar davlat organlarini, tashkilotlar esa norasmiy kelishuvlarni anglatadi"] },
+      { q: "Shartnoma ijrosini ta’minlashda ishonch qanday rol o‘ynaydi?", o: ["Nazorat va majburlash xarajatlarini kamaytirishi mumkin", "Ishlab chiqarish texnologiyasining samaradorligini avtomatik oshiradi", "Mahsulot narxlarini barcha bozorlar uchun tenglashtiradi", "Tashkilotlarning huquqiy shaklini davlat tomonidan belgilaydi"] },
+      { q: "Qishloq xo‘jaligida shartnoma munosabatlarining ahamiyati nimada?", o: ["Ishlab chiqaruvchi va xaridor o‘rtasidagi majburiyatlarni muvofiqlashtiradi", "Tabiiy sharoitlarni ishlab chiqaruvchi uchun barqarorlashtiradi", "Qishloq xo‘jaligi mahsulotlarining hosildorligini bevosita oshiradi", "Mahsulot narxini bozor talabidan mustaqil belgilab beradi"] },
+      { q: "Shartnomaviy opportunizm nimani anglatadi?", o: ["Tomonlardan birining kelishuvdagi vaziyatdan shaxsiy manfaat uchun foydalanishini", "Tomonlarning majburiyatlarini belgilangan tartibda bajarishini", "Kelishuv shartlarining o‘zaro manfaat asosida bajarilishini", "Shartnoma shartlarining davlat tomonidan to‘liq nazorat qilinishini"] },
+      { q: "Shartnomani monitoring qilishning asosiy maqsadi nima?", o: ["Majburiyatlarning bajarilishini kuzatish va muammolarni aniqlash", "Korxonaning ishlab chiqarish texnologiyasini yangilash", "Tovarlarning bozor qiymatini qayta hisoblash", "Iste’molchilarning talab hajmini aniqlash"] },
+      { q: "Shartnoma xarajatlari yuqori bo‘lgan sharoitda nima kuzatilishi mumkin?", o: ["Tomonlar kelishuv shaklini yoki tashkilot shaklini o‘zgartirishi mumkin", "Barcha iqtisodiy subyektlar bir xil shartnomani tanlashi mumkin", "Bozor narxlari davlat tomonidan avtomatik ravishda belgilanadi", "Ishlab chiqarish texnologiyasi shartnoma xarajatlariga mos ravishda o‘zgaradi"] },
+      { q: "Qishloq xo‘jaligi shartnomalarida noaniqlikning manbalaridan biri qaysi?", o: ["Hosildorlik va tabiiy sharoitlarning o‘zgaruvchanligi", "Korxonaning barcha xarajatlarining oldindan ma’lum bo‘lishi", "Shartnoma majburiyatlarining huquqiy jihatdan aniq belgilanishi", "Mahsulot xaridorining oldindan to‘liq aniqlanganligi"] },
+      { q: "Shartnomalar nazariyasi institutlarni o‘rganishda nima uchun muhim?", o: ["Kelishuvlar orqali iqtisodiy munosabatlarni tashkil etish mexanizmini tushuntiradi", "Korxonalarning texnik quvvatlarini hisoblash imkonini beradi", "Tovarlarning fizik xususiyatlarini iqtisodiy qiymatga aylantiradi", "Davlat byudjeti xarajatlarini tarmoqlar o‘rtasida taqsimlaydi"] },
+      { q: "Firma nazariyasida “prinsipal” kimni anglatadi?", o: ["Agent faoliyatidan manfaatdor bo‘lgan va unga vazifa beruvchi tomonni", "Korxonada topshiriqlarni bevosita bajaruvchi xodimni", "Mahsulotni yakuniy bozorda sotib oluvchi iste’molchini", "Tashkilot faoliyatini huquqiy jihatdan ro‘yxatdan o‘tkazuvchi organni"] },
+      { q: "“Agent” tushunchasi nimani anglatadi?", o: ["Prinsipal topshirig‘i asosida harakat qiluvchi iqtisodiy subyektni", "Korxona mulkining huquqiy egasini", "Bozor talabini shakllantiruvchi iste’molchilar guruhini", "Davlat iqtisodiy siyosatini ishlab chiquvchi tashkilotni"] },
+      { q: "Prinsipal-agent muammosi qachon yuzaga keladi?", o: ["Tomonlarning manfaatlari farqlanib, axborot noteng taqsimlanganda", "Barcha tomonlar bir xil ma’lumotga ega bo‘lib, manfaatlar mos kelganda", "Agent barcha qarorlarni prinsipal bilan birgalikda qabul qilganda", "Tashkilot faoliyatida hech qanday delegatsiya mavjud bo‘lmaganda"] },
+      { q: "Axborot assimetriyasi prinsipal-agent munosabatlariga qanday ta’sir qiladi?", o: ["Prinsipal agent faoliyatini to‘liq baholashini qiyinlashtiradi", "Agentning barcha harakatlarini avtomatik ravishda shaffof qiladi", "Tomonlarning manfaatlarini to‘liq birlashtiradi", "Shartnoma xarajatlarini barcha vaziyatlarda nolga tushiradi"] },
+      { q: "Agentning manfaatlari prinsipal manfaatlaridan farq qilsa, qanday muammo paydo bo‘lishi mumkin?", o: ["Agentlik xarajatlari va opportunistik xatti-harakat xavfi ortadi", "Tashkilotning barcha xarajatlari avtomatik ravishda kamayadi", "Qarorlar qabul qilish jarayoni to‘liq markazlashadi", "Bozor narxlari tomonlar manfaatidan mustaqil shakllanadi"] },
+      { q: "Agentlik muammosini kamaytirishning bir usuli qaysi?", o: ["Natijaga bog‘langan rag‘batlantirish tizimini qo‘llash", "Agent faoliyatini baholash mezonlarini butunlay bekor qilish", "Prinsipal va agent o‘rtasidagi axborot almashinuvini cheklash", "Agentning barcha qarorlarini iqtisodiy manfaatlardan ajratish"] },
+      { q: "Firma ichki tuzilmasining asosiy vazifalaridan biri nima?", o: ["Vakolatlar, vazifalar va axborot oqimlarini muvofiqlashtirish", "Tovarlarning bozor narxlarini barcha bo‘limlar uchun belgilash", "Davlat iqtisodiy siyosatini korxona darajasida ishlab chiqish", "Tashqi bozordagi barcha raqobatchilar faoliyatini nazorat qilish"] },
+      { q: "Firmaning rivojlanish trayektoriyasiga nima ta’sir qilishi mumkin?", o: ["Institutsional muhit, texnologiya va boshqaruv imkoniyatlari", "Aholining demografik tarkibi va geografik joylashuvi", "Mamlakat hududining fizik maydoni va iqlim sharoiti", "Bozor iqtisodiyotidagi barcha korxonalar sonining o‘zgarishi"] },
+      { q: "Firma va bozor o‘rtasidagi tanlovda qaysi omil muhim?", o: ["Ichki boshqaruv va bozor orqali muvofiqlashtirish xarajatlari", "Korxonaning binolar soni va ishlab chiqarish maydoni", "Mahsulotning fizik o‘lchami va qadoqlanish shakli", "Xodimlarning yashash hududi va demografik tarkibi"] },
+      { q: "Firma tipologiyasi nimani o‘rganadi?", o: ["Firmalarning tashkiliy va iqtisodiy xususiyatlari bo‘yicha farqlarini", "Korxonalar ishlab chiqaradigan mahsulotlarning fizik tarkibini", "Aholining turli daromad guruhlari bo‘yicha taqsimlanishini", "Mamlakatlar o‘rtasidagi tashqi savdo oqimlarini"] },
+      { q: "Tashkiliy-huquqiy shaklni tanlashda qaysi mezon muhim?", o: ["Javobgarlik, mulkchilik va boshqaruv xususiyatlari", "Mahsulotning iste’mol qiymati va qadoqlash usuli", "Korxona binosining geografik joylashuvi va maydoni", "Ishlab chiqarish uskunalarining texnik modeli"] },
+      { q: "Firma ichki boshqaruvida delegatsiya nima uchun qo‘llaniladi?", o: ["Qaror qabul qilish vakolatlarini tegishli darajalarga taqsimlash uchun", "Barcha qarorlarni rahbarning o‘zida jamlash uchun", "Korxonaning barcha xarajatlarini markazlashgan tarzda kamaytirish uchun", "Tashqi bozordagi raqobatchilar faoliyatini boshqarish uchun"] },
+      { q: "Agentlik xarajatlari nimani ifodalaydi?", o: ["Prinsipal-agent munosabatlarini tashkil etish va nazorat qilish sarflarini", "Mahsulot ishlab chiqarishda xomashyo xarajatlarini", "Tovarlarni transport orqali yetkazish xarajatlarini", "Korxonaning asosiy vositalarini sotib olish sarflarini"] },
+      { q: "Korporativ boshqaruvning vazifalaridan biri qaysi?", o: ["Mulkdorlar va menejerlar manfaatlarini muvofiqlashtirish", "Korxonaning barcha ishlab chiqarish qarorlarini davlatga topshirish", "Mahsulot narxlarini raqobatchilar faoliyatidan mustaqil belgilash", "Xodimlar faoliyatini shartnomalarsiz boshqarish"] },
+      { q: "Firma nazariyasida “chegaralar” tushunchasi nimani bildiradi?", o: ["Qaysi faoliyatlar firma ichida, qaysilari bozor orqali bajarilishini", "Korxonaning geografik hududi va ishlab chiqarish maydonini", "Mahsulot sotiladigan hududning davlat chegaralarini", "Firma uchun mavjud bo‘lgan tabiiy resurslarning fizik hajmini"] },
+      { q: "Institutsional iqtisodiyotda davlat qanday subyekt sifatida qaraladi?", o: ["Qoidalarni belgilovchi va ularning ijrosini ta’minlovchi tashkilot sifatida", "Tovarlarni ishlab chiqaruvchi yagona iqtisodiy subyekt sifatida", "Bozor narxlarini barcha holatlarda belgilovchi tashkilot sifatida", "Korxonalar faoliyatini bevosita boshqaruvchi ishlab chiqaruvchi sifatida"] },
+      { q: "Davlatning institutsional funksiyalaridan biri qaysi?", o: ["Mulk huquqlarini himoya qilish va shartnomalar ijrosini ta’minlash", "Korxonalarning ishlab chiqarish texnologiyasini bevosita tanlash", "Barcha tovarlar uchun yagona narx darajasini belgilash", "Iste’molchilarning individual xarid qarorlarini boshqarish"] },
+      { q: "Davlatning mohiyatini institutsional yondashuv asosida o‘rganish nimani anglatadi?", o: ["Davlatning qoidalar va majburlash mexanizmlaridagi rolini tahlil qilishni", "Davlat korxonalarining ishlab chiqarish hajmini hisoblashni", "Davlat byudjetining xarajatlarini tarmoqlar bo‘yicha taqsimlashni", "Davlat hududining geografik va tabiiy xususiyatlarini baholashni"] },
+      { q: "Davlatning shartnomaviy konsepsiyasi nimaga urg‘u beradi?", o: ["Davlatning kelishuv va umumiy manfaatlarni ta’minlash vositasi sifatidagi roliga", "Davlatning barcha iqtisodiy resurslarni bevosita boshqarishiga", "Davlatning bozor narxlarini doimiy ravishda belgilashiga", "Davlatning korxonalar ishlab chiqarish hajmini markazlashgan belgilashiga"] },
+      { q: "Davlatning ekspluatatorlik konsepsiyasi qanday qarashni ifodalaydi?", o: ["Davlat ayrim guruh manfaatlariga xizmat qilishi mumkinligini", "Davlat barcha iqtisodiy subyektlar manfaatlarini teng ta’minlashini", "Davlat iqtisodiy manfaatlardan mustaqil faoliyat yuritishini", "Davlatning barcha qarorlari bozor ishtirokchilari tomonidan belgilanashini"] },
+      { q: "Davlatning “muvaffaqiyatsizligi” tushunchasi nimani anglatadi?", o: ["Davlat aralashuvi kutilgan natijani bermagan holatni", "Davlat iqtisodiy faoliyatdan butunlay chiqib ketgan holatni", "Davlat byudjetida daromadlar xarajatlardan oshgan holatni", "Davlat korxonalarining ishlab chiqarish hajmi ko‘paygan holatni"] },
+      { q: "Davlatning iqtisodiy funksiyalaridan biri qaysi?", o: ["Tashqi ta’sirlarni tartibga solish va jamoat ne’matlarini ta’minlash", "Korxonalarning ichki boshqaruv qarorlarini to‘liq qabul qilish", "Iste’molchilarning individual tanlovlarini ma’muriy belgilash", "Barcha bozorlarda yagona ishlab chiqaruvchi sifatida qatnashish"] },
+      { q: "Jamoat ne’matlarining asosiy xususiyatlaridan biri qaysi?", o: ["Ularning iste’molida chetlatishning qiyinligi", "Ularning ishlab chiqarilishi faqat xususiy firmalarga bog‘liqligi", "Ularning bozor narxi barcha holatlarda yuqori bo‘lishi", "Ularning iste’moli alohida shaxslar bilan cheklanishi"] },
+      { q: "Davlat institutining samaradorligi nimaga bog‘liq bo‘lishi mumkin?", o: ["Qoidalarni belgilash, ijro va javobgarlik mexanizmlarining sifatiga", "Davlat tashkilotlari sonining mutlaq hajmiga", "Mamlakat hududining geografik maydoniga", "Davlat xizmatchilarining umumiy soniga"] },
+      { q: "Davlatning institutsional rolida majburlash mexanizmi nima uchun kerak?", o: ["Qoidalarga rioya etilishini ta’minlash uchun", "Barcha iqtisodiy qarorlarni davlat nomidan qabul qilish uchun", "Korxonalar o‘rtasidagi raqobatni to‘liq tugatish uchun", "Bozor narxlarini barcha tarmoqlarda bir xil belgilash uchun"] },
+      { q: "Davlat muvaffaqiyatsizligining sabablaridan biri qaysi?", o: ["Axborot cheklanganligi va noto‘g‘ri rag‘batlarning shakllanishi", "Barcha iqtisodiy subyektlar manfaatlarining to‘liq mos kelishi", "Davlat qarorlarining barcha holatlarda mukammal bajarilishi", "Siyosiy va iqtisodiy qarorlar o‘rtasidagi tafovutning mavjud emasligi"] },
+      { q: "Davlatning iqtisodiyotdagi roli qachon institutsional jihatdan muhimlashadi?", o: ["Huquq va majburiyatlarning bajarilishini muvofiqlashtirish zarur bo‘lganda", "Barcha bozorlar to‘liq markazlashgan tarzda boshqarilganda", "Korxonalar o‘zaro iqtisodiy aloqalardan butunlay voz kechganda", "Iste’molchilarning barcha qarorlari davlat tomonidan belgilanganda"] },
+      { q: "Davlatning huquqiy institutlarni shakllantirishdagi vazifasi nima?", o: ["Iqtisodiy munosabatlar uchun aniq qoidalar va tartiblarni yaratish", "Korxonalarning ishlab chiqarish texnologiyasini belgilash", "Mahsulotlar assortimentini ishlab chiqaruvchilar o‘rniga tanlash", "Iste’molchilarning daromadlarini korxonalar o‘rtasida taqsimlash"] },
+      { q: "Davlat va bozor institutlari o‘rtasidagi munosabat qanday bo‘lishi mumkin?", o: ["Davlat qoidalar orqali bozor faoliyatining institutsional shartlarini yaratadi", "Davlat bozor institutlarini barcha holatlarda to‘liq almashtiradi", "Bozor institutlari davlat qoidalaridan butunlay mustaqil shakllanadi", "Davlat va bozor iqtisodiy jarayonlarda o‘zaro ta’sirlashmaydi"] },
+      { q: "Davlat institutining barqarorligi nimaga yordam beradi?", o: ["Iqtisodiy subyektlar uchun uzoq muddatli kutilmalarni shakllantirishga", "Barcha iqtisodiy qarorlarni markazlashgan tarzda qabul qilishga", "Bozor talabini davlat tomonidan oldindan belgilashga", "Korxonalar o‘rtasidagi barcha raqobatni bartaraf etishga"] },
+      { q: "Uy xo‘jaligi iqtisodiyotda qanday subyekt hisoblanadi?", o: ["Resurslarni taklif qiluvchi va iste’mol qarorlarini qabul qiluvchi subyekt", "Davlat iqtisodiy siyosatini shakllantiruvchi institutsional tashkilot", "Tovarlarni ishlab chiqarish texnologiyasini belgilovchi korxona", "Bozor narxlarini davlat nomidan tartibga soluvchi tashkilot"] },
+      { q: "Uy xo‘jaligining iqtisodiy funksiyalaridan biri qaysi?", o: ["Daromad olish, iste’mol qilish va jamg‘arishni amalga oshirish", "Davlat qonunlarini ishlab chiqish va tasdiqlash", "Korxonalar uchun ishlab chiqarish rejasini shakllantirish", "Bozor narxlarini ma’muriy tartibda belgilash"] },
+      { q: "Uy xo‘jaligi inson kapitalini qanday shakllantiradi?", o: ["Ta’lim, sog‘liq va ko‘nikmalarga investitsiya qilish orqali", "Korxonalar uchun texnologik uskunalarni xarid qilish orqali", "Davlat byudjetini shakllantirishda ishtirok etish orqali", "Bozor narxlarini ishlab chiqaruvchilar bilan kelishish orqali"] },
+      { q: "Uy xo‘jaligining moliyaviy funksiyasi nimani o‘z ichiga oladi?", o: ["Daromadlarni taqsimlash, jamg‘arish va moliyaviy qarorlarni qabul qilishni", "Davlat xarajatlarini tarmoqlar bo‘yicha rejalashtirishni", "Korxonalarning ishlab chiqarish quvvatlarini boshqarishni", "Tashqi savdo operatsiyalarini davlat nomidan amalga oshirishni"] },
+      { q: "Uy xo‘jaligi qarorlariga qaysi omil ta’sir qilishi mumkin?", o: ["Daromad, narxlar, vaqt va kelajakdagi kutilmalar", "Korxonalarning ishlab chiqarish texnologiyasi va bino maydoni", "Davlat tashkilotlari soni va hududiy boshqaruv tarkibi", "Tashqi savdo bojlarining barcha iqtisodiy subyektlarga ta’siri"] },
+      { q: "Uy xo‘jaliklarining jamg‘arish funksiyasi nimaga xizmat qiladi?", o: ["Kelajakdagi iste’mol va investitsiya imkoniyatlarini ta’minlashga", "Davlatning barcha xarajatlarini bevosita moliyalashtirishga", "Korxonalarning ishlab chiqarish rejalarini belgilashga", "Bozor narxlarini ma’muriy tarzda shakllantirishga"] },
+      { q: "Uy xo‘jaligi mehnat bozorida qanday rol bajaradi?", o: ["Mehnat resurslarini taklif qiladi", "Mehnatga bo‘lgan talabni davlat nomidan belgilaydi", "Korxonalarning ish haqi siyosatini boshqaradi", "Mehnat shartnomalarining huquqiy mazmunini ishlab chiqadi"] },
+      { q: "Uy xo‘jaligining iste’mol qarorlarida vaqt resursining ahamiyati nimada?", o: ["Mehnat, dam olish va uy faoliyati o‘rtasida tanlovni shakllantiradi", "Korxonalarning ishlab chiqarish hajmini belgilaydi", "Davlatning soliq stavkalarini aniqlaydi", "Tovarlarning bozor narxlarini o‘zgartiradi"] },
+      { q: "Uy xo‘jaliklarining iqtisodiy barqarorligi nimaga bog‘liq?", o: ["Daromad, xarajat, jamg‘arma va moliyaviy majburiyatlar nisbatiga", "Korxonalar soni va ishlab chiqarish maydonining hajmiga", "Davlat tashkilotlarining ma’muriy tuzilmasiga", "Tashqi savdo operatsiyalarining geografik tarkibiga"] },
+      { q: "Uy xo‘jaligining ishlab chiqarishdagi roli qanday namoyon bo‘lishi mumkin?", o: ["Mehnat, kapital va boshqa resurslarni iqtisodiyotga taklif qilish orqali", "Tovarlar narxini davlat tomonidan belgilash orqali", "Korxonalar faoliyatini ma’muriy nazorat qilish orqali", "Davlat byudjeti xarajatlarini mustaqil taqsimlash orqali"] },
+      { q: "Uy xo‘jaligi institut sifatida nimani ta’minlaydi?", o: ["Oila a’zolari o‘rtasidagi iqtisodiy qarorlar va resurs taqsimotini", "Korxonalar o‘rtasidagi raqobat qoidalarini belgilashni", "Davlatning iqtisodiy siyosatini ishlab chiqishni", "Bozor narxlarini umumiy iqtisodiyot uchun aniqlashni"] },
+      { q: "Inson kapitaliga investitsiyaning uy xo‘jaligi uchun ahamiyati nimada?", o: ["Kelajakdagi mehnat unumdorligi va daromad imkoniyatlarini oshiradi", "Tovarlarning bozor narxini ma’muriy ravishda pasaytiradi", "Korxonalarning ishlab chiqarish quvvatini bevosita kengaytiradi", "Davlatning soliq siyosatini iqtisodiy subyektlardan mustaqil belgilaydi"] },
+      { q: "Uy xo‘jaliklarining moliyaviy qarorlarida risk tushunchasi nimani anglatadi?", o: ["Kelajakdagi daromad va xarajatlarning noaniqligi bilan bog‘liq holatni", "Daromadlarning barcha davrlarda bir xil bo‘lishini", "Xarajatlarning davlat tomonidan oldindan belgilanishini", "Jamg‘armalarning iqtisodiy muhitdan mustaqil shakllanishini"] },
+      { q: "Rivojlanishning institutsional nazariyasi iqtisodiy o‘sishni qanday tushuntiradi?", o: ["Institutlar sifati va rag‘batlarning iqtisodiy faoliyatga ta’siri orqali", "Ishlab chiqarish hajmining o‘zgarishini texnologiyadan mustaqil ravishda", "Aholi sonining ko‘payishini iqtisodiy institutlardan alohida holda", "Tabiiy resurslarning mavjudligini barcha iqtisodiy natijalarning asosiy sababi sifatida"] },
+      { q: "Institutsional muhit iqtisodiy o‘sishga qanday ta’sir ko‘rsatadi?", o: ["Rag‘batlar, investitsiya va tadbirkorlik sharoitlarini shakllantiradi", "Ishlab chiqarish texnologiyasini barcha korxonalar uchun bir xil qiladi", "Tabiiy resurslarning fizik miqdorini iqtisodiy siyosatdan mustaqil o‘zgartiradi", "Aholining iste’mol tarkibini davlat tomonidan bevosita belgilaydi"] },
+      { q: "Institutsional sifatning muhim ko‘rsatkichi sifatida nimani ko‘rsatish mumkin?", o: ["Huquq ustuvorligi va mulk huquqlarining himoyalanganligini", "Mamlakat hududining geografik maydonini", "Tabiiy resurslarning umumiy fizik hajmini", "Korxonalar binolarining umumiy maydonini"] },
+      { q: "Institutsional o‘zgarishlar rivojlanish jarayoniga qanday ta’sir qiladi?", o: ["Rag‘batlar va iqtisodiy faoliyat qoidalarini o‘zgartiradi", "Tovarlarning fizik xususiyatlarini avtomatik ravishda o‘zgartiradi", "Aholining demografik tarkibini qisqa muddatda belgilaydi", "Ishlab chiqarish texnologiyasini barcha tarmoqlar uchun bir xil qiladi"] },
+      { q: "Davlat, bozor va fuqarolik jamiyati institutlari o‘rtasidagi hamkorlik nimaga xizmat qiladi?", o: ["Iqtisodiy va ijtimoiy manfaatlarni muvofiqlashtirishga", "Barcha iqtisodiy qarorlarni yagona markazda jamlashga", "Bozor raqobatini ma’muriy tartibda almashtirishga", "Fuqarolik jamiyatining iqtisodiy jarayonlardagi rolini cheklashga"] },
+      { q: "Institutsional rivojlanishda mulk huquqlarining himoyasi nima uchun muhim?", o: ["Uzoq muddatli investitsiya va tadbirkorlik rag‘batlarini kuchaytiradi", "Davlat xarajatlarini ishlab chiqarish hajmidan mustaqil belgilaydi", "Korxonalar sonini ma’muriy tartibda cheklaydi", "Tovarlarning bozor narxlarini bir xil darajaga keltiradi"] },
+      { q: "Rivojlanishning institutsional nazariyasida tarixiy omillar nima uchun hisobga olinadi?", o: ["Bugungi institutlar oldingi institutsional tanlovlar ta’sirida shakllanishi mumkin", "Barcha mamlakatlar bir xil institutsional yo‘ldan rivojlanishini ko‘rsatish uchun", "Iqtisodiy rivojlanish tabiiy resurslardan mustaqil ekanini isbotlash uchun", "Zamonaviy institutlar tarixiy jarayonlardan butunlay ajralganini ko‘rsatish uchun"] },
+      { q: "Institutsional rivojlanishning asosiy maqsadlaridan biri nima?", o: ["Iqtisodiy faoliyat uchun samarali va barqaror qoidalarni shakllantirish", "Korxonalar faoliyatini ma’muriy topshiriqlar bilan to‘liq boshqarish", "Barcha bozor narxlarini davlat tomonidan bir xil belgilash", "Xususiy iqtisodiy tashabbuslarni institutsional jihatdan cheklash"] },
+      { q: "Fuqarolik jamiyati institutlarining iqtisodiy rivojlanishdagi roli nimada?", o: ["Manfaatlarni ifodalash, hamkorlik va jamoatchilik nazoratini kuchaytirishda", "Korxonalarning ishlab chiqarish rejalarini davlat nomidan belgilashda", "Bozor narxlarini markazlashgan tarzda shakllantirishda", "Davlat byudjetini mustaqil ravishda taqsimlashda"] },
+      { q: "Institutsional muhitdagi noaniqlik iqtisodiy qarorlarga qanday ta’sir qiladi?", o: ["Investitsiya va uzoq muddatli rejalashtirishni qiyinlashtirishi mumkin", "Iqtisodiy subyektlarning kelajakdagi kutilmalarini avtomatik yaxshilaydi", "Shartnoma xarajatlarini barcha holatlarda kamaytiradi", "Tadbirkorlik qarorlarini iqtisodiy muhitdan mustaqil qiladi"] },
+      { q: "Samarali institutlar iqtisodiy o‘sishga qanday mexanizm orqali ta’sir qiladi?", o: ["Tranzaksiya xarajatlarini kamaytirib, rag‘batlarni yaxshilashi mumkin", "Tabiiy resurslarning fizik miqdorini ko‘paytirish orqali", "Ishlab chiqarish texnologiyasini davlat tomonidan tanlash orqali", "Aholining iste’mol qarorlarini ma’muriy boshqarish orqali"] },
+      { q: "Institutsional rivojlanishda ishonchning roli nimada?", o: ["Hamkorlik va shartnomaviy munosabatlar xarajatlarini kamaytirishi mumkin", "Korxonalarning ishlab chiqarish quvvatini bevosita kengaytiradi", "Davlat byudjetining daromadlarini avtomatik oshiradi", "Tovarlarning bozor narxlarini bir xil darajada ushlab turadi"] },
+      { q: "Institutsional o‘zgarishlarning muvaffaqiyati nimaga bog‘liq bo‘lishi mumkin?", o: ["Yangi qoidalarning manfaatlar va mavjud institutlar bilan mosligiga", "Qoidalar sonining imkon qadar ko‘p bo‘lishiga", "Barcha institutlarning bir vaqtda o‘zgartirilishiga", "Davlat tashkilotlari sonining kengaytirilishiga"] },
+      { q: "Iqtisodiy rivojlanishda bozor institutining asosiy vazifasi nimada?", o: ["Narx signallari va almashinuv orqali resurslarni muvofiqlashtirishda", "Resurslarni markaziy reja asosida taqsimlashda", "Korxonalar uchun ishlab chiqarish topshiriqlarini belgilashda", "Aholining iste’mol qarorlarini ma’muriy tartibda shakllantirishda"] },
+      { q: "Institutsional rivojlanishda davlatning samarali roli qanday namoyon bo‘ladi?", o: ["Huquqiy tartib va ishonchli institutsional muhitni ta’minlash orqali", "Barcha iqtisodiy faoliyatni bevosita boshqarish orqali", "Xususiy shartnomalarni davlat buyruqlari bilan almashtirish orqali", "Bozor mexanizmlarini iqtisodiy tizimdan chiqarish orqali"] },
+      { q: "Institutsional o‘zgarishlar nazariyasining asosiy masalasi nimadan iborat?", o: ["Institutlarning qanday shakllanishi, o‘zgarishi va saqlanishini tushuntirishdan", "Korxonalarning ishlab chiqarish hajmini texnik jihatdan hisoblashdan", "Tovarlarning bozor narxlarini qisqa muddatli tahlil qilishdan", "Davlat byudjetining xarajatlarini tarmoqlar bo‘yicha taqsimlashdan"] },
+      { q: "“Path dependence” tushunchasi nimani anglatadi?", o: ["Hozirgi institutsional holatning avvalgi tanlovlar ta’sirida shakllanishini", "Institutlarning tarixiy jarayonlardan butunlay mustaqil rivojlanishini", "Barcha mamlakatlarda bir xil institutsional model shakllanishini", "Yangi institutlarning oldingi qoidalarni to‘liq almashtirishini"] },
+      { q: "Path dependence sharoitida boshlang‘ich tanlovning ahamiyati nimada?", o: ["U keyingi institutsional rivojlanish yo‘nalishiga ta’sir qilishi mumkin", "U iqtisodiy tizimdagi barcha kelajakdagi qarorlarni aniq belgilab beradi", "U institutlarning rivojlanishini tashqi omillardan to‘liq ajratib qo‘yadi", "U yangi texnologiyalarning paydo bo‘lishini avtomatik ravishda ta’minlaydi"] },
+      { q: "Institutlarning evolyutsion rivojlanishi qanday jarayonni anglatadi?", o: ["Institutlarning bosqichma-bosqich moslashuvi va o‘zgarishini", "Barcha institutlarning qisqa muddatda bir xil shaklga kelishini", "Institutlarning iqtisodiy jarayonlardan mustaqil ravishda shakllanishini", "Eski institutlarning yangi qoidalarsiz avtomatik ravishda yo‘qolishini"] },
+      { q: "Institutsional o‘zgarishlarga manfaatlar qanday ta’sir qiladi?", o: ["Turli guruhlarning manfaatlari yangi qoidalarni shakllantirishga ta’sir qilishi mumkin", "Manfaatlar institutsional jarayonlarga umuman ta’sir ko‘rsatmaydi", "Barcha guruhlar har doim bir xil institutsional natijani qo‘llab-quvvatlaydi", "Yangi institutlar manfaatlardan mustaqil ravishda shakllanadi"] },
+      { q: "Mafkura nazariyasi institutlarning o‘zgarishini qanday izohlashi mumkin?", o: ["G‘oyalar va e’tiqodlar iqtisodiy qoidalarni shakllantirishga ta’sir qiladi", "Institutlar iqtisodiy qarashlardan mustaqil ravishda o‘zgaradi", "Mafkura faqat ishlab chiqarish texnologiyasining rivojlanishiga ta’sir qiladi", "Iqtisodiy institutlar barcha ijtimoiy qadriyatlardan ajralgan holda shakllanadi"] },
+      { q: "Institutlarning “o‘z-o‘zini mustahkamlashi” nimani anglatadi?", o: ["Amaldagi institutning mavjud rag‘batlar orqali saqlanib borishini", "Institutning barcha holatlarda davlat tomonidan qayta tashkil qilinishini", "Institutning yangi texnologiyalar ta’sirida avtomatik yo‘qolishini", "Institutning boshqa institutlardan to‘liq ajralib rivojlanishini"] },
+      { q: "Institutsional inertsiya tushunchasi nimani bildiradi?", o: ["Mavjud institutlarning o‘zgarishga nisbatan nisbatan barqarorligini", "Institutlarning doimiy va tezkor ravishda o‘zgarib borishini", "Yangi institutlarning eski institutlardan mustaqil shakllanishini", "Iqtisodiy qoidalarning bozor jarayonlariga ta’sir qilmasligini"] },
+      { q: "Evolyutsion institutsional o‘zgarishning afzalligi nimada bo‘lishi mumkin?", o: ["Yangi qoidalarni mavjud tizimga bosqichma-bosqich moslashtirish imkonini beradi", "Barcha institutlarni bir vaqtning o‘zida to‘liq almashtirish imkonini beradi", "Islohotlarni tarixiy tajribadan mustaqil amalga oshirish imkonini beradi", "Iqtisodiy subyektlarning manfaatlarini institutsional jarayondan chiqaradi"] },
+      { q: "Institutlarning rivojlanishida tarixiy tajriba qanday rol o‘ynaydi?", o: ["Oldingi qarorlar keyingi institutsional variantlar doirasini cheklashi mumkin", "Tarixiy tajriba zamonaviy institutlarning shakllanishiga ta’sir qilmaydi", "Oldingi qarorlar yangi institutlarning barcha xususiyatlarini to‘liq belgilaydi", "Tarixiy tajriba faqat ishlab chiqarish texnologiyasiga ta’sir qiladi"] },
+      { q: "Mafkura va institutlar o‘rtasidagi bog‘liqlik qanday?", o: ["Jamiyatdagi qarashlar qoidalarni qabul qilish va saqlashga ta’sir qilishi mumkin", "Mafkura institutlardan butunlay mustaqil shakllanadi va ularni o‘zgartirmaydi", "Institutlar mafkuraviy qarashlardan qat’i nazar bir xil rivojlanadi", "Mafkura iqtisodiy faoliyatning institutsional tomoniga ta’sir ko‘rsatmaydi"] },
+      { q: "Institutsional evolyutsiyada tanlov mexanizmi nimani anglatadi?", o: ["Samaraliroq yoki moslashuvchan qoidalarning vaqt davomida mustahkamlanishini", "Barcha yangi qoidalarning avtomatik ravishda ustun kelishini", "Eski institutlarning barcha sharoitlarda saqlanib qolishini", "Institutlarning iqtisodiy natijalardan mustaqil rivojlanishini"] },
+      { q: "Path dependence iqtisodiy siyosat uchun qanday ahamiyatga ega?", o: ["Islohotlarda tarixiy institutsional sharoitni hisobga olish zarurligini ko‘rsatadi", "Barcha mamlakatlarda bir xil islohot modelini qo‘llash imkonini beradi", "Yangi institutlarni tarixiy sharoitdan mustaqil joriy etishni asoslaydi", "Institutsional o‘zgarishlarning iqtisodiy natijalarini inkor etadi"] },
+      { q: "Institutlarni import qilish tushunchasi nimani anglatadi?", o: ["Boshqa mamlakatda shakllangan institutsional qoidalarni o‘zlashtirishni", "Tashqi bozordan tovar va xizmatlarni xarid qilish jarayonini", "Xorijiy korxonalarni mamlakat ichida ro‘yxatdan o‘tkazish jarayonini", "Xalqaro kapitalni milliy moliya bozoriga jalb qilish jarayonini"] },
+      { q: "Institutlarni import qilishning asosiy maqsadi nima bo‘lishi mumkin?", o: ["Samarali institutsional tajribadan foydalanish va mavjud tizimni takomillashtirish", "Milliy iqtisodiyotdagi barcha institutlarni qisqa muddatda almashtirish", "Xorijiy iqtisodiyot modelini mahalliy sharoitdan mustaqil joriy etish", "Milliy iqtisodiy siyosatni xalqaro tashkilotlarga to‘liq topshirish"] },
+      { q: "Institutlarning kongruentligi nimani anglatadi?", o: ["Institutlarning mavjud iqtisodiy va ijtimoiy muhit bilan mosligini", "Institutlarning barcha mamlakatlarda bir xil shaklda qo‘llanilishini", "Rasmiy qoidalarning norasmiy normalardan butunlay ajralishini", "Yangi institutlarning tarixiy sharoitdan mustaqil ishlashini"] },
+      { q: "Institut importining muvaffaqiyatiga nima ta’sir qiladi?", o: ["Yangi institutning mahalliy sharoit va mavjud qoidalar bilan mosligi", "Import qilinayotgan institutning nomi va huquqiy shakli", "Xorijiy institutning boshqa mamlakatda qancha vaqt amal qilgani", "Institut bilan bog‘liq hujjatlar sonining ko‘pligi"] },
+      { q: "Kongruent bo‘lmagan institut qanday muammo keltirib chiqarishi mumkin?", o: ["Rasmiy qoida bilan amaldagi norasmiy normalar o‘rtasida tafovut paydo bo‘ladi", "Institutning barcha iqtisodiy subyektlar tomonidan tez qabul qilinishiga olib keladi", "Yangi qoidaning tranzaksiya xarajatlarini avtomatik ravishda kamaytiradi", "Mavjud institutlarning rivojlanishini qisqa muddatda tezlashtiradi"] },
+      { q: "Institutsional importda norasmiy normalarni hisobga olish nima uchun muhim?", o: ["Ular rasmiy qoidalarning amalda qanday ishlashiga ta’sir qiladi", "Norasmiy normalar iqtisodiy xatti-harakatlarga ta’sir ko‘rsatmaydi", "Rasmiy institutlar barcha ijtimoiy qadriyatlardan mustaqil ishlaydi", "Norasmiy normalar faqat madaniy jarayonlarga taalluqli bo‘ladi"] },
+      { q: "Institutlarni inqilobiy tarzda o‘zgartirish nimani anglatadi?", o: ["Institutsional tizimning qisqa davrda keskin qayta tashkil etilishini", "Institutlarning uzoq muddat davomida bosqichma-bosqich o‘zgarishini", "Mavjud qoidalarning kichik o‘zgarishlar orqali takomillashtirilishini", "Institutlarning tabiiy evolyutsiya orqali asta-sekin moslashishini"] },
+      { q: "Inqilobiy institutsional o‘zgarishning xavflaridan biri qaysi?", o: ["Yangi institutlarning mavjud norasmiy normalar bilan mos kelmasligi", "Islohotlarning mavjud tizimga haddan tashqari sekin moslashishi", "Iqtisodiy subyektlarning yangi qoidalarni darhol qabul qilishi", "Eski va yangi institutlarning bir-biriga to‘liq moslashishi"] },
+      { q: "Institutlarni import qilishda “nusxa ko‘chirish” nima sababdan muammoli bo‘lishi mumkin?", o: ["Tashqi institutning mahalliy institutsional muhitga mos kelmasligi mumkin", "Xorijiy institutlarning huquqiy qoidalari har doim samarasiz bo‘ladi", "Mahalliy iqtisodiyot yangi institutlarni qabul qilish imkoniyatiga ega emas", "Institutlar turli mamlakatlarda iqtisodiy natijalarga ta’sir qilmaydi"] },
+      { q: "O‘zbekiston iqtisodiyotini institutsional rivojlantirishda asosiy yondashuvlardan biri nima?", o: ["Milliy sharoitga mos samarali institutlarni shakllantirish va takomillashtirish", "Barcha xorijiy institutlarni o‘zgartirmasdan to‘liq joriy etish", "Mavjud norasmiy normalarni institutsional jarayondan chiqarib tashlash", "Institutsional islohotlarni iqtisodiy natijalardan mustaqil amalga oshirish"] },
+      { q: "Institutsional importda moslashtirish nima uchun zarur?", o: ["Tashqi institutni mahalliy sharoit va ehtiyojlarga moslashtirish uchun", "Xorijiy institutning barcha xususiyatlarini o‘zgartirmasdan saqlash uchun", "Mahalliy institutlarni xalqaro institutlar bilan to‘liq almashtirish uchun", "Yangi qoidalarni iqtisodiy subyektlar faoliyatidan ajratish uchun"] },
+      { q: "Rasmiy institutlarning samaradorligi nimaga bog‘liq?", o: ["Ularning ijro mexanizmlari va norasmiy normalar bilan uyg‘unligiga", "Qonun hujjatlarining hajmi va sonining ko‘pligiga", "Xorijiy mamlakatlarda ushbu institutning mashhurligiga", "Institutning iqtisodiy muhitdan mustaqil ravishda ishlab chiqilishiga"] },
+      { q: "Institutlar kongruentligini ta’minlashda nima muhim?", o: ["Huquqiy qoidalar, iqtisodiy manfaatlar va ijtimoiy normalarni uyg‘unlashtirish", "Barcha norasmiy normalarni qisqa muddatda bekor qilish", "Xorijiy institutlarni mahalliy sharoitdan mustaqil joriy etish", "Rasmiy qoidalar sonini imkon qadar ko‘paytirish"] },
+      { q: "Institutsional rivojlanishda xorijiy tajribadan foydalanishning to‘g‘ri yondashuvi qaysi?", o: ["Tajribani o‘rganib, uni mahalliy sharoitga moslashtirish", "Xorijiy modelni o‘zgartirmasdan to‘liq ko‘chirish", "Milliy institutlarni xorijiy tajribadan butunlay ajratish", "Barcha mamlakatlar uchun yagona institutsional modelni qabul qilish"] },
+      { q: "Institutlarni import qilishning yakuniy samarasi nimaga bog‘liq?", o: ["Yangi qoidalar amaliyotda ishlashi va mavjud muhit bilan moslashishiga", "Import qilingan hujjatlarning xalqaro miqyosda tanilganligiga", "Institutning huquqiy nomi va rasmiy maqomiga", "Xorijiy mamlakatdagi institutning amal qilish muddatiga"] },
+      { q: "Institutsional iqtisodiyotda tranzaksiya xarajatlari yuqori bo‘lsa, qanday holat yuzaga kelishi mumkin?", o: ["Iqtisodiy subyektlar almashinuvning boshqa tashkiliy shakllarini izlaydi", "Barcha iqtisodiy subyektlar bozor orqali almashinuvni kengaytiradi", "Shartnomalar tuzish zarurati iqtisodiy jarayondan chiqariladi", "Tashkilotlarning ichki boshqaruv xarajatlari avtomatik kamayadi"] },
+      { q: "Institutlarning sifatini yaxshilashda qaysi omil muhim?", o: ["Qoidalar ijrosining ishonchliligi va javobgarlik mexanizmlarining mavjudligi", "Qonun hujjatlari sonining muntazam ko‘payib borishi", "Davlat tashkilotlarining hududiy sonini oshirish", "Iqtisodiy qarorlarning markazlashgan darajasini kuchaytirish"] },
+      { q: "Rasmiy va norasmiy institutlar o‘rtasida ziddiyat yuzaga kelsa nima sodir bo‘lishi mumkin?", o: ["Rasmiy qoidalar amaliyotda kutilgan natijani bermasligi mumkin", "Rasmiy institutlarning iqtisodiy ta’siri avtomatik ravishda kuchayadi", "Norasmiy normalar darhol o‘z kuchini yo‘qotadi", "Iqtisodiy subyektlarning barcha qarorlari bir xil shaklga keladi"] },
+      { q: "Mulk huquqlari yaxshi himoyalangan iqtisodiyotda qanday rag‘bat kuchayishi mumkin?", o: ["Investitsiya va uzoq muddatli resurslardan foydalanish rag‘bati", "Qisqa muddatli ma’muriy qarorlarga bog‘liqlik darajasi", "Xufyona faoliyatni amalga oshirishga bo‘lgan iqtisodiy ehtiyoj", "Resurslardan foydalanish bo‘yicha noaniqlik darajasi"] },
+      { q: "Prinsipal-agent muammosini kamaytirishda axborotning ahamiyati nimada?", o: ["Prinsipal agent faoliyatini yaxshiroq baholashi va nazorat qilishi mumkin", "Agentning barcha qarorlarini mustaqil ravishda bekor qilish imkonini beradi", "Korxona ichidagi barcha boshqaruv darajalarini birlashtiradi", "Tashkilotning bozor bilan aloqalarini avtomatik ravishda tugatadi"] },
+      { q: "Institutsional o‘zgarishlarda manfaatlar to‘qnashuvi nimani anglatadi?", o: ["Turli guruhlarning yangi qoidalar bo‘yicha qarashlari farqlanishini", "Barcha manfaatdor tomonlarning bir xil qarorga kelishini", "Institutlarning iqtisodiy manfaatlardan mustaqil rivojlanishini", "Yangi qoidalar barcha guruhlar uchun bir xil natija berishini"] },
+      { q: "Nash muvozanati bilan bog‘liq asosiy g‘oya qaysi?", o: ["Har bir o‘yinchi boshqalarning strategiyasi sharoitida o‘z strategiyasini o‘zgartirishdan yutuq olmasligi", "Barcha o‘yinchilar bir xil strategiyani tanlashi", "O‘yinchilar o‘rtasida daromadlar teng taqsimlanishi", "Strategiyalar soni o‘yinchilar soniga teng bo‘lishi"] },
+      { q: "Xufyona iqtisodiyotning institutsional sabablarini kamaytirishda nima muhim?", o: ["Rasmiy institutlarning samaradorligini va ishonchliligini oshirish", "Rasmiy faoliyatning xarajatlarini oshirish", "Huquqiy tartiblarni murakkablashtirish", "Iqtisodiy axborotdan foydalanish imkoniyatini cheklash"] },
+      { q: "Kongruent institutning asosiy belgisi qaysi?", o: ["U mavjud ijtimoiy-iqtisodiy sharoit bilan mos ishlaydi", "U boshqa mamlakatdagi institut bilan to‘liq bir xil bo‘ladi", "U barcha norasmiy normalarni almashtiradi", "U iqtisodiy manfaatlardan mustaqil faoliyat yuritadi"] },
+      { q: "Path dependence institutsional siyosatda nimani anglatadi?", o: ["Tarixiy tajribani hisobga olmasdan islohot o‘tkazish xavfini ko‘rsatadi", "Barcha mamlakatlar uchun yagona institutlar tizimini taklif qiladi", "Institutlarning tarixiy rivojlanishini iqtisodiy jarayondan chiqaradi", "Yangi institutlarni mavjud muhitdan mustaqil yaratishni talab qiladi"] },
+      { q: "Uy xo‘jaligi inson kapitaliga investitsiya qilganda qanday natija kutiladi?", o: ["Kelajakdagi bilim, ko‘nikma va daromad imkoniyatlarining yaxshilanishi", "Tovarlarning bozor narxlarining ma’muriy pasayishi", "Korxonalarning ishlab chiqarish quvvatining avtomatik oshishi", "Davlatning barcha iqtisodiy xarajatlarining qisqarishi"] },
+      { q: "Davlatning institutsional vazifalari zaif bajarilsa qanday holat yuzaga kelishi mumkin?", o: ["Shartnomalar ijrosi va mulk huquqlarini himoya qilish muammolari kuchayadi", "Iqtisodiy subyektlarning huquqiy ishonchi avtomatik ravishda oshadi", "Tranzaksiya xarajatlari barcha bozorlarda kamayadi", "Xufyona iqtisodiyotning rag‘batlari qisqaradi"] },
+      { q: "Bozor institutining ishlashi uchun shartnomalar nima uchun muhim?", o: ["Tomonlar o‘rtasidagi huquq va majburiyatlarni aniqlashtiradi", "Ishlab chiqarish texnologiyalarini barcha korxonalar uchun tenglashtiradi", "Tovar narxlarini davlat tomonidan belgilash imkonini beradi", "Korxonalarning tashkiliy shaklini avtomatik tanlaydi"] },
+      { q: "Transaksiya xarajatlarini kamaytirishning samarali usullaridan biri qaysi?", o: ["Ishonchli axborot va shartnoma ijrosini ta’minlash mexanizmlarini rivojlantirish", "Iqtisodiy subyektlar o‘rtasidagi axborot almashinuvini cheklash", "Shartnoma tuzish tartiblarini murakkablashtirish", "Huquqiy javobgarlik mexanizmlarini qisqartirish"] },
+      { q: "Institutsional rivojlanishda davlat va bozor o‘rtasidagi muvozanat nimani talab qiladi?", o: ["Davlat qoidalarni ta’minlashi, bozor esa almashinuvni muvofiqlashtirishi mumkin", "Davlat barcha bozor operatsiyalarini bevosita boshqarishi kerak", "Bozor barcha huquqiy institutlarni to‘liq almashtirishi kerak", "Iqtisodiy faoliyat davlat va bozor institutlaridan ajratilishi kerak"] },
+      { q: "Rasmiy institutlarni import qilishda eng muhim savollardan biri qaysi?", o: ["Yangi institut mahalliy sharoitda amalda ishlay oladimi?", "Xorijiy institut hujjatlarining hajmi qanchalik katta?", "Institut boshqa mamlakatda necha yil faoliyat yuritgan?", "Institutning nomi mahalliy terminlarga qanchalik o‘xshaydi?"] },
+      { q: "Firma ichki tuzilmasi haddan tashqari murakkab bo‘lsa qanday muammo paydo bo‘lishi mumkin?", o: ["Muvofiqlashtirish va nazorat xarajatlari ortishi mumkin", "Ishlab chiqarish texnologiyasi avtomatik ravishda soddalashadi", "Agentlik muammolari barcha holatlarda yo‘qoladi", "Bozor bilan bog‘liq tranzaksiya xarajatlari nolga tushadi"] },
+      { q: "Institutsional matritsadagi bir institutning o‘zgarishi nimaga olib kelishi mumkin?", o: ["Boshqa institutlarning ishlash mexanizmlariga ta’sir ko‘rsatishi mumkin", "Barcha institutlarning darhol bir xil shaklga kelishiga olib keladi", "Iqtisodiy subyektlarning barcha qarorlarini bekor qiladi", "Institutlar o‘rtasidagi bog‘liqlikni butunlay yo‘q qiladi"] },
+      { q: "Xufyona iqtisodiyotning mavjudligi nimani ko‘rsatishi mumkin?", o: ["Rasmiy institutlar ayrim iqtisodiy subyektlar uchun yetarlicha jozibador emasligini", "Rasmiy iqtisodiyot barcha ehtiyojlarni to‘liq qondirayotganini", "Huquqiy institutlar barcha subyektlar uchun bir xil samarali ekanini", "Tranzaksiya xarajatlari iqtisodiy qarorlarga ta’sir qilmasligini"] },
+      { q: "Mulk huquqlarining aniq belgilanmasligi qanday muammo tug‘dirishi mumkin?", o: ["Resursdan foydalanish va investitsiya rag‘batlari noaniqlashadi", "Resurslardan foydalanish samaradorligi avtomatik ravishda oshadi", "Iqtisodiy subyektlar o‘rtasidagi ishonch kuchayadi", "Shartnoma xarajatlari barcha holatlarda kamayadi"] },
+      { q: "Shartnoma nazariyasida opportunizmning oldini olish uchun nima qo‘llanilishi mumkin?", o: ["Monitoring, rag‘batlantirish va javobgarlik mexanizmlari", "Tomonlar o‘rtasidagi axborot almashinuvini cheklash", "Majburiyatlarni umumiy va noaniq shaklda belgilash", "Shartnoma ijrosini nazorat qilish mexanizmlarini bekor qilish"] },
+      { q: "Institutsional iqtisodiyotda “rag‘bat” tushunchasi nimani bildiradi?", o: ["Qoidalar ta’sirida subyektning muayyan xatti-harakatni tanlash motivini", "Korxonaning ishlab chiqarish hajmini ifodalovchi statistik ko‘rsatkichni", "Davlat byudjetining xarajatlar tarkibini belgilovchi hujjatni", "Tovarlarning fizik xususiyatlarini tavsiflovchi iqtisodiy mezonni"] },
+      { q: "Institutsional muhitdagi yuqori ishonch darajasi qanday natija berishi mumkin?", o: ["Hamkorlik va almashinuv xarajatlarini kamaytirishi mumkin", "Barcha iqtisodiy qarorlarni markazlashtirishi mumkin", "Mulk huquqlarining iqtisodiy ahamiyatini pasaytirishi mumkin", "Rasmiy institutlarning rolini barcha vaziyatlarda kamaytirishi mumkin"] },
+      { q: "Davlatning muvaffaqiyatsizligi va bozor muvaffaqiyatsizligi o‘rtasidagi asosiy farq nimada?", o: ["Ularning samarasizlik manbai turli institutsional mexanizmlar bilan bog‘liq", "Ikkalasi ham bir xil iqtisodiy sabablar natijasida yuzaga keladi", "Davlat muvaffaqiyatsizligi bozor institutlari bilan bog‘liq bo‘lmaydi", "Bozor muvaffaqiyatsizligi davlat institutlari mavjud bo‘lmaganda yuzaga keladi"] },
+      { q: "Institutsional rivojlanishda “tarixiy meros” tushunchasi nimani bildiradi?", o: ["Oldingi institutlar va qarorlarning bugungi tizimga ta’sirini", "Zamonaviy institutlarning tarixdan mustaqil shakllanishini", "Iqtisodiy qoidalarning faqat texnologik omillar bilan belgilanashini", "Institutlarning jamiyat rivojlanishiga ta’siri mavjud emasligini"] },
+      { q: "Institutsional o‘zgarishlar bosqichma-bosqich amalga oshirilganda qanday imkoniyat paydo bo‘ladi?", o: ["Yangi qoidalarni amaliy natijalar asosida moslashtirish imkoniyati", "Barcha institutlarni qisqa muddatda bir xil shaklga keltirish imkoniyati", "Norasmiy normalarni darhol butunlay bekor qilish imkoniyati", "Institutsional siyosatni iqtisodiy natijalardan ajratish imkoniyati"] },
+      { q: "Bozor institutlarida raqobatning vazifasi nimada?", o: ["Iqtisodiy subyektlarni samaradorlik va innovatsiyaga rag‘batlantirishda", "Korxonalarni markaziy reja asosida ishlab chiqarishga majburlashda", "Barcha mahsulotlar narxini teng darajada ushlab turishda", "Resurslardan foydalanishni davlat organlariga topshirishda"] },
+      { q: "Rejali iqtisodiyot institutining asosiy koordinatsiya mexanizmi qaysi?", o: ["Markaziy rejalashtirish va ma’muriy taqsimot", "Narx signallari va erkin raqobat", "Xususiy shartnomalar va bozor almashinuvi", "Iste’molchilar tanlovi va ishlab chiqaruvchilar raqobati"] },
+      { q: "Mulk huquqlarining iqtisodiy samaradorlikka ta’siri qaysi mexanizm orqali yuzaga chiqadi?", o: ["Huquqlar subyektlarning resurslardan foydalanish rag‘batlarini shakllantiradi", "Huquqlar tovarlarning fizik sifatini bevosita belgilaydi", "Huquqlar davlatning pul-kredit siyosatini shakllantiradi", "Huquqlar aholining demografik tarkibini o‘zgartiradi"] },
+      { q: "Institutsional iqtisodiyotda tashkilotning mavjudligi nima bilan izohlanishi mumkin?", o: ["Ayrim faoliyatlarni bozor orqali emas, ichki boshqaruv orqali amalga oshirish samarali bo‘lishi bilan", "Barcha iqtisodiy faoliyatni davlat tomonidan boshqarish zarurati bilan", "Bozor narxlarining iqtisodiy qarorlarga ta’siri mavjud emasligi bilan", "Korxonalarning barcha xarajatlarini davlat qoplash imkoniyati bilan"] },
+      { q: "Uy xo‘jaligining iqtisodiy qarorlarida inson kapitali qanday rol o‘ynaydi?", o: ["Mehnat daromadlari va kelajakdagi iqtisodiy imkoniyatlarga ta’sir qiladi", "Tovarlarning bozor narxlarini ma’muriy tartibda belgilaydi", "Davlatning iqtisodiy siyosatini bevosita shakllantiradi", "Korxonalarning ishlab chiqarish rejasini aniqlaydi"] },
+      { q: "Institutsional rivojlanishda qonun va norma o‘rtasidagi farq nimada?", o: ["Qonun rasmiy qoida, norma esa rasmiy yoki norasmiy xatti-harakat mezoni bo‘lishi mumkin", "Qonun norasmiy, norma esa faqat davlat tomonidan qabul qilinadigan hujjatdir", "Qonun iqtisodiy, norma esa faqat siyosiy jarayonlarni tartibga soladi", "Qonun va norma institutsional tahlilda bir xil mazmunni anglatadi"] },
+      { q: "Institutlarni import qilishda mahalliy manfaatlarni hisobga olish nima uchun muhim?", o: ["Yangi institutning qabul qilinishi va ishlash imkoniyatini oshiradi", "Xorijiy institutlarning barcha xususiyatlarini o‘zgartirmasdan saqlaydi", "Milliy iqtisodiy institutlarning rolini to‘liq tugatadi", "Institutsional o‘zgarishlarni iqtisodiy natijalardan mustaqil qiladi"] },
+      { q: "Kouz yondashuvining institutsional iqtisodiyotdagi muhim hissasi nimada?", o: ["Tranzaksiya xarajatlarining iqtisodiy tashkilot shakliga ta’sirini ko‘rsatishda", "Ishlab chiqarish funksiyasining texnik parametrlarini aniqlashda", "Pul massasining iqtisodiy o‘sishga ta’sirini hisoblashda", "Tovarlarning iste’mol qiymatini statistik baholashda"] },
+      { q: "Uilyamson yondashuvida boshqaruv tuzilmasini tanlashga nima ta’sir qiladi?", o: ["Tranzaksiya xususiyatlari va boshqaruv xarajatlari", "Aholining demografik tarkibi va hududiy zichligi", "Tabiiy resurslarning umumiy fizik hajmi", "Korxona binolarining geografik joylashuvi"] },
+      { q: "Nortning institutsional nazariyasida tarixiy rivojlanishning ahamiyati nimada?", o: ["Institutlar va iqtisodiy rivojlanishning tarixiy yo‘nalishda shakllanishini tushuntiradi", "Barcha mamlakatlarda bir xil institutlar shakllanishini ko‘rsatadi", "Tarixiy tajribaning iqtisodiy institutlarga ta’sirini inkor etadi", "Institutsional o‘zgarishlarni siyosiy va ijtimoiy omillardan ajratadi"] },
+      { q: "Institutsional iqtisodiyotda “cheklov” tushunchasi nimani anglatadi?", o: ["Iqtisodiy subyekt xatti-harakatini chegaralovchi qoidalar va shartlarni", "Korxonaning ishlab chiqarish hajmini ifodalovchi ko‘rsatkichni", "Tovarlarning fizik hajmini aniqlovchi texnik parametrni", "Davlat byudjetining xarajatlarini belgilovchi moliyaviy normani"] },
+      { q: "Institutlarning iqtisodiy samaradorligi qanday baholanishi mumkin?", o: ["Ular yaratadigan rag‘batlar, xarajatlar va iqtisodiy natijalar orqali", "Ularning huquqiy hujjatlaridagi moddalar soni orqali", "Davlat tashkilotlarining umumiy soni orqali", "Institutlarning tarixiy mavjudlik muddati orqali"] },
+      { q: "Institutsional islohotlarda “moslashtirish” va “ko‘chirish” o‘rtasidagi farq nimada?", o: ["Moslashtirish mahalliy sharoitni hisobga olib institutni o‘zgartirishni anglatadi", "Moslashtirish xorijiy institutni o‘zgartirmasdan qabul qilishni anglatadi", "Ko‘chirish mavjud institutlarni mahalliy sharoitga moslashtirishni anglatadi", "Ko‘chirish norasmiy normalarni rasmiy qoidalarga aylantirishni anglatadi"] },
+      { q: "Institutsional tizimda ishonchning pasayishi qanday oqibatga olib kelishi mumkin?", o: ["Nazorat, monitoring va shartnoma xarajatlarining ortishiga", "Hamkorlikning barcha shakllari avtomatik ravishda kengayishiga", "Mulk huquqlarining himoyasi kuchayishiga", "Iqtisodiy subyektlarning noaniqlikdan xoli bo‘lishiga"] },
+      { q: "Institutlarning rivojlanishida texnologik o‘zgarishlar qanday rol o‘ynaydi?", o: ["Yangi faoliyat shakllari uchun yangi qoidalar va normalarga ehtiyoj tug‘dirishi mumkin", "Mavjud institutlarni barcha holatlarda o‘zgarmas holda saqlaydi", "Institutsional muhitning iqtisodiy ahamiyatini kamaytiradi", "Qoidalar va texnologiyalar o‘rtasidagi bog‘liqlikni yo‘q qiladi"] },
+      { q: "Institutsional iqtisodiyotning asosiy g‘oyalaridan biri qaysi?", o: ["Iqtisodiy natijalarni institutlar va rag‘batlardan ajratib o‘rganib bo‘lmaydi", "Iqtisodiy natijalar institutsional muhitdan mustaqil shakllanadi", "Bozor jarayonlari barcha iqtisodiy qoidalarni avtomatik belgilaydi", "Tashkilotlar va institutlar iqtisodiy qarorlarga ta’sir ko‘rsatmaydi"] },
+      { q: "Institutlar o‘rtasidagi uyg‘unlik nima uchun muhim?", o: ["Bir institutning samarali ishlashi boshqa institutlar bilan moslashuviga bog‘liq bo‘lishi mumkin", "Har bir institutning iqtisodiy tizimdan mustaqil ishlashini ta’minlaydi", "Barcha institutlarning bir xil huquqiy shaklga kelishini ta’minlaydi", "Norasmiy normalarning iqtisodiy qarorlarga ta’sirini yo‘q qiladi"] },
+      { q: "Institutsional iqtisodiyotda iqtisodiy xatti-harakatni tushuntirishda “rag‘bat–cheklov” bog‘liqligi nimani anglatadi?", o: ["Qoidalar subyektlarning manfaatlari va tanlovlariga ta’sir ko‘rsatishini", "Qoidalar barcha iqtisodiy qarorlarni oldindan to‘liq belgilashini", "Rag‘batlar iqtisodiy institutlardan mustaqil shakllanishini", "Cheklovlar iqtisodiy subyektlarning xatti-harakatiga ta’sir qilmasligini"] },
+      { q: "Institutsional o‘zgarishlarning asosiy natijasi nima bo‘lishi mumkin?", o: ["Iqtisodiy subyektlarning xatti-harakatlari va rag‘batlari o‘zgarishi", "Tabiiy resurslarning fizik hajmining avtomatik oshishi", "Korxonalarning barcha texnologiyalarining bir xil bo‘lishi", "Bozor talabining davlat tomonidan oldindan belgilanishi"] },
+      { q: "Institutlarni import qilishda “mahalliylashtirish” nimani anglatadi?", o: ["Yangi institutni milliy iqtisodiy va ijtimoiy sharoitga moslashtirishni", "Xorijiy institutni huquqiy jihatdan o‘zgartirmasdan qabul qilishni", "Milliy institutlarni xalqaro institutlar bilan to‘liq almashtirishni", "Rasmiy qoidalarni norasmiy munosabatlardan ajratishni"] },
+      { q: "Institutsional iqtisodiyotda tashkilotlar nima uchun paydo bo‘ladi?", o: ["Faoliyatni muvofiqlashtirish va ayrim tranzaksiyalarni ichki boshqarish uchun", "Bozor mexanizmlarini barcha iqtisodiy sohalardan chiqarish uchun", "Davlatning barcha iqtisodiy funksiyalarini xususiy sektorga topshirish uchun", "Narxlarning shakllanishini iste’molchilardan ajratish uchun"] },
+      { q: "Firma nazariyasida boshqaruv va bozor o‘rtasidagi tanlov nimani ko‘rsatadi?", o: ["Muvofiqlashtirishning turli institutsional mexanizmlari mavjudligini", "Barcha iqtisodiy faoliyatni korxona ichida amalga oshirish zarurligini", "Bozor mexanizmining tashkilotlar uchun ahamiyatsizligini", "Tashkilotlarning iqtisodiy qarorlardan mustaqil faoliyat yuritishini"] },
+      { q: "Institutsional iqtisodiyotda huquqiy tizimning iqtisodiy vazifasi nimada?", o: ["Huquqlarni aniqlash, himoya qilish va majburiyatlar ijrosini ta’minlashda", "Ishlab chiqarish texnologiyasini korxonalar uchun belgilashda", "Tovarlar assortimentini ishlab chiqaruvchilar o‘rniga tanlashda", "Aholining iste’mol xarajatlarini ma’muriy taqsimlashda"] },
+      { q: "Shartnomaviy munosabatlarda uchinchi tomon institutining vazifasi nima bo‘lishi mumkin?", o: ["Kelishuv bajarilmaganda huquqiy himoya va majburlashni ta’minlash", "Tomonlarning barcha iqtisodiy qarorlarini ularning o‘rniga qabul qilish", "Tovar narxlarini bozor ishtirokchilaridan mustaqil belgilash", "Korxonaning ishlab chiqarish hajmini shartnoma asosida aniqlash"] },
+      { q: "Institutsional muhitda korrupsiya rag‘batlarga qanday ta’sir qilishi mumkin?", o: ["Rasmiy qoidalarni chetlab o‘tish uchun norasmiy rag‘batlarni kuchaytirishi mumkin", "Huquqiy institutlarga ishonchni barcha holatlarda oshirishi mumkin", "Tranzaksiya xarajatlarini avtomatik ravishda kamaytirishi mumkin", "Rasmiy shartnomalarning ijrosini barqarorlashtirishi mumkin"] },
+      { q: "Institutsional islohotlarning barqarorligi nimaga bog‘liq bo‘lishi mumkin?", o: ["Yangi qoidalarning ijrosi, rag‘batlar va ijtimoiy qabul qilinishiga", "Qonun hujjatlarining hajmi va moddalar sonining ko‘pligiga", "Xorijiy institutning boshqa mamlakatdagi amal qilish muddatiga", "Davlat tashkilotlarining soni va hududiy joylashuviga"] },
+      { q: "Institutsional iqtisodiyotda samarali norma qanday vazifani bajaradi?", o: ["Xatti-harakatlarni muvofiqlashtirib, noaniqlikni kamaytiradi", "Korxonaning ishlab chiqarish hajmini texnologiyadan mustaqil belgilaydi", "Barcha bozor narxlarini bir xil darajaga keltiradi", "Davlatning barcha iqtisodiy qarorlarini markazlashtiradi"] },
+      { q: "Iqtisodiy institutlarning o‘zgarishi jamiyatdagi manfaatlar bilan qanday bog‘liq?", o: ["Manfaatlar guruhlarning institutlarni qo‘llab-quvvatlashi yoki qarshiligiga ta’sir qiladi", "Manfaatlar institutsional o‘zgarishlardan mustaqil shakllanadi", "Barcha guruhlar institutsional islohotlardan bir xil natija oladi", "Institutlar iqtisodiy manfaatlar ta’siridan tashqarida rivojlanadi"] },
+      { q: "Institutsional iqtisodiyotda tarixiy yo‘nalishga bog‘liqlik nimani tushuntiradi?", o: ["Oldingi qarorlar kelajakdagi institutsional tanlovlar imkoniyatini shakllantirishini", "Yangi institutlarning tarixiy sharoitlardan butunlay mustaqilligini", "Barcha mamlakatlar bir xil rivojlanish yo‘lidan borishini", "Institutlar o‘zgarishining iqtisodiy natijalarga ta’siri yo‘qligini"] },
+      { q: "Institutsional rivojlanishda “o‘zaro muvofiqlik” tushunchasi nimani anglatadi?", o: ["Institutlar bir-birini qo‘llab-quvvatlaydigan tarzda ishlashini", "Barcha institutlarning bir xil huquqiy shaklda bo‘lishini", "Rasmiy va norasmiy institutlarning doimo qarama-qarshi bo‘lishini", "Institutlarning iqtisodiy jarayonlardan mustaqil faoliyat yuritishini"] },
+      { q: "Institutlarning iqtisodiy samaradorligi pasayganda qanday o‘zgarish zarur bo‘lishi mumkin?", o: ["Qoidalar va rag‘batlarni mavjud muammolarga mos ravishda qayta ko‘rib chiqish", "Institutlar sonini iqtisodiy sharoitdan qat’i nazar ko‘paytirish", "Barcha norasmiy normalarni qisqa muddatda bekor qilish", "Iqtisodiy subyektlarning mustaqil qarorlarini cheklash"] },
+      { q: "Institutsional iqtisodiyotda islohotlarning “yuqoridan pastga” amalga oshirilishi nimani anglatadi?", o: ["Institutsional o‘zgarishlarning davlat yoki yuqori boshqaruv darajasidan boshlanishini", "Institutlarning faqat mahalliy guruhlar tomonidan shakllantirilishini", "Norasmiy normalarning rasmiy qoidalardan mustaqil o‘zgarishini", "Iqtisodiy institutlarning bozor mexanizmi orqali avtomatik shakllanishini"] },
+      { q: "Institutsional o‘zgarishlarning “pastdan yuqoriga” shakllanishi nimani anglatadi?", o: ["O‘zgarishlarning quyi darajadagi subyektlar va ijtimoiy amaliyotlardan kelib chiqishini", "Davlat organlari tomonidan yagona qoida sifatida joriy etilishini", "Xorijiy institutlarning o‘zgartirilmasdan qabul qilinishini", "Barcha iqtisodiy qarorlarning markaziy boshqaruvga topshirilishini"] },
+      { q: "Institutsional iqtisodiyotda iqtisodiy tanlovning cheklanganligi nimani anglatadi?", o: ["Tanlov qoidalar, resurslar, axborot va institutlar bilan chegaralanishini", "Iqtisodiy subyektlarning hech qanday tanlov imkoniyatiga ega emasligini", "Barcha qarorlarning davlat tomonidan qabul qilinishini", "Bozor institutlarining iqtisodiy tanlovga ta’sir qilmasligini"] },
+      { q: "Institutsional muhitda shaffoflikning oshishi qanday natija berishi mumkin?", o: ["Axborot nomutanosibligini kamaytirib, ishonchni kuchaytirishi mumkin", "Shartnomalarning huquqiy ahamiyatini kamaytirishi mumkin", "Mulk huquqlarining himoyasini zaiflashtirishi mumkin", "Norasmiy kelishuvlarga ehtiyojni barcha holatlarda oshirishi mumkin"] },
+      { q: "Institutsional rivojlanish va iqtisodiy o‘sish o‘rtasidagi bog‘liqlik nimada?", o: ["Samarali institutlar investitsiya, innovatsiya va almashinuv uchun qulay sharoit yaratishi mumkin", "Institutlar iqtisodiy o‘sishga ta’sir qilmaydi, natijani faqat resurslar belgilaydi", "Iqtisodiy o‘sish institutlarning sifatidan butunlay mustaqil shakllanadi", "Institutlar faqat siyosiy jarayonlarni tartibga solib, iqtisodiy jarayonlarga ta’sir qilmaydi"] },
+      { q: "Institutsional tizimda qoidalar ijrosining muhim sharti qaysi?", o: ["Nazorat, javobgarlik va majburlash mexanizmlarining mavjudligi", "Qonun hujjatlarining imkon qadar ko‘p bo‘lishi", "Norasmiy normalarning barcha shakllarini cheklash", "Iqtisodiy subyektlarning qarorlarini markazlashtirish"] },
+      { q: "Institutsional iqtisodiyotda “o‘yin qoidalari” iborasi nimani ifodalaydi?", o: ["Iqtisodiy subyektlar harakatini tartibga soluvchi institut va normalarni", "Korxonaning ishlab chiqarish rejasini va texnologik jadvalini", "Tovarlarning bozor narxlarini belgilovchi statistik ko‘rsatkichlarni", "Davlat byudjetining xarajatlar bo‘yicha tasnifini"] },
+      { q: "Institutlarning o‘zgarishi iqtisodiy kutilmalarga qanday ta’sir qiladi?", o: ["Yangi qoidalar kelajakdagi qarorlar uchun yangi rag‘bat va cheklovlarni yaratadi", "Kutilmalar institutsional muhitdan mustaqil shakllanadi", "Yangi qoidalar barcha iqtisodiy natijalarni oldindan aniq belgilaydi", "Institutlar o‘zgarishi bozor ishtirokchilarining qarorlariga ta’sir qilmaydi"] },
+      { q: "Institutsional iqtisodiyotning amaliy vazifalaridan biri qaysi?", o: ["Iqtisodiy islohotlar uchun samarali qoidalar va rag‘batlarni aniqlash", "Barcha iqtisodiy qarorlarni markaziy reja asosida boshqarish", "Tovarlar narxlarini bozor sharoitidan mustaqil belgilash", "Korxonalar faoliyatini yagona tashkiliy shaklga keltirish"] },
+      { q: "Institutlar va tashkilotlar o‘rtasidagi munosabatni qaysi javob to‘g‘ri ifodalaydi?", o: ["Tashkilotlar institutlar belgilagan qoidalar doirasida faoliyat yuritadi", "Institutlar tashkilotlarning ichki bo‘limlari sifatida faoliyat yuritadi", "Tashkilotlar iqtisodiy institutlardan mustaqil ravishda mavjud bo‘ladi", "Institutlar faqat davlat tashkilotlari shaklida namoyon bo‘ladi"] },
+      { q: "Institutsional islohotlarning mahalliy sharoitga mosligi nima uchun muhim?", o: ["Qoidalar amaliyotda qabul qilinishi va samarali ishlash imkonini oshiradi", "Xorijiy tajribani o‘zgartirmasdan ko‘chirishni ta’minlaydi", "Norasmiy institutlarning iqtisodiy rolini avtomatik ravishda yo‘q qiladi", "Barcha iqtisodiy subyektlarning qarorlarini yagona shaklga keltiradi"] },
+      { q: "Institutsional iqtisodiyotda hamkorlikning barqarorligi nimaga bog‘liq?", o: ["Ishonch, qoidalar, rag‘batlar va majburiyatlarning bajarilishiga", "Ishtirokchilar sonining imkon qadar ko‘p bo‘lishiga", "Barcha qarorlarning markazlashgan tarzda qabul qilinishiga", "Shartnomalarning imkon qadar murakkab shaklda tuzilishiga"] },
+      { q: "Institutlar evolyutsiyasida innovatsiyalarning ta’siri qanday bo‘lishi mumkin?", o: ["Yangi texnologiyalar yangi huquqiy va tashkiliy qoidalarga ehtiyoj tug‘diradi", "Innovatsiyalar mavjud institutlarning iqtisodiy ahamiyatini doimo pasaytiradi", "Texnologik o‘zgarishlar institutlar bilan bog‘liq bo‘lmaydi", "Innovatsiyalar barcha iqtisodiy qoidalarni avtomatik ravishda bekor qiladi"] },
+      { q: "Institutsional rivojlanishda davlatning asosiy vazifalaridan biri qaysi?", o: ["Ishonchli huquqiy muhit va samarali qoidalar ijrosini ta’minlash", "Barcha xo‘jalik yurituvchi subyektlarning qarorlarini bevosita qabul qilish", "Bozor institutlarining barcha funksiyalarini davlat zimmasiga olish", "Xususiy mulkchilik asosidagi barcha iqtisodiy faoliyatni cheklash"] },
+      { q: "Institutsional iqtisodiyotda samarali shartnoma qanday xususiyatga ega?", o: ["Tomonlarning huquqlari, majburiyatlari va javobgarligini aniq belgilaydi", "Kelajakdagi vaziyatlarni hisobga olmasdan umumiy kelishuvni ifodalaydi", "Tomonlardan birining barcha majburiyatlarini ikkinchi tomonga yuklaydi", "Shartnoma ijrosini nazorat qilish mexanizmlarini nazarda tutmaydi"] },
+      { q: "Institutsional tizimda huquqiy noaniqlik qanday ta’sir ko‘rsatishi mumkin?", o: ["Uzoq muddatli qarorlar va investitsiyalar uchun xavfni oshirishi mumkin", "Iqtisodiy subyektlarning kelajakdagi kutilmalarini yaxshilashi mumkin", "Tranzaksiya xarajatlarini barcha holatlarda kamaytirishi mumkin", "Shartnomaviy munosabatlarning barqarorligini avtomatik kuchaytirishi mumkin"] },
+      { q: "Institutlarning rivojlanishida ijtimoiy qadriyatlarning roli nimada?", o: ["Ular xatti-harakatlar va norasmiy normalarning shakllanishiga ta’sir qiladi", "Ular iqtisodiy jarayonlardan butunlay mustaqil rivojlanadi", "Ular faqat siyosiy institutlarning shakllanishiga ta’sir qiladi", "Ular rasmiy qoidalar ijrosiga hech qanday ta’sir ko‘rsatmaydi"] },
+      { q: "Institutsional iqtisodiyotda “yo‘lga bog‘liqlik” nimani anglatadi?", o: ["Institutlarning kelajakdagi rivojlanishi avvalgi tanlovlar bilan cheklanishini", "Institutlarning rivojlanishida tarixiy omillarning ahamiyatsizligini", "Barcha mamlakatlar uchun bir xil institutsional yo‘l mavjudligini", "Yangi institutlarning mavjud tizimdan to‘liq mustaqilligini"] },
+      { q: "Institutsional importda eng maqbul yondashuv qaysi?", o: ["Xorijiy tajribani o‘rganish, baholash va mahalliy sharoitga moslashtirish", "Xorijiy institutlarni huquqiy va ijtimoiy sharoitdan qat’i nazar ko‘chirish", "Mahalliy institutlarni xalqaro tajribadan to‘liq ajratish", "Barcha mamlakatlarda bir xil institutsional modelni joriy etish"] },
+      { q: "Institutsional iqtisodiyotda iqtisodiy natijalarni baholashda nima hisobga olinadi?", o: ["Qoidalar, rag‘batlar, tranzaksiya xarajatlari va subyektlar xatti-harakati", "Ishlab chiqarish hajmi va texnologik quvvatlar bilan cheklangan ko‘rsatkichlar", "Faqat bozor narxlari va iste’mol hajmining o‘zgarishi", "Faqat davlat byudjeti va pul-kredit ko‘rsatkichlarining dinamikasi"] }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT
+    // =========================================================================
+    let selectedCount = 20;
+    let selectedTime = 30;
+    let orderMode = "random";
+
+    let quizList = [];
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let timeoutCount = 0;
+    let wrongAnswersList = [];
+    let isAnswered = false;
+
+    let timerInterval = null;
+    let remainingTime = 30;
+    let autoNextTimeout = null;
+    let autoNextInterval = null;
+
+    // =========================================================================
+    // DOM ELEMENTS
+    // =========================================================================
+    const homeScreen = document.getElementById("homeScreen");
+    const quizScreen = document.getElementById("quizScreen");
+    const resultScreen = document.getElementById("resultScreen");
+
+    const themeToggle = document.getElementById("themeToggle");
+    const themeIcon = document.getElementById("themeIcon");
+    const themeLabel = document.getElementById("themeLabel");
+    const brandIcon = document.getElementById("brandIcon");
+
+    const countButtons = document.querySelectorAll("#countSelector button");
+    const selectedCountBadge = document.getElementById("selectedCountBadge");
+
+    const timeSlider = document.getElementById("timeSlider");
+    const timePresetButtons = document.querySelectorAll("#timePresets button");
+    const selectedTimeBadge = document.getElementById("selectedTimeBadge");
+
+    const orderButtons = document.querySelectorAll("#orderSelector button");
+    const startQuizBtn = document.getElementById("startQuizBtn");
+
+    const quitToHomeBtn = document.getElementById("quitToHomeBtn");
+    const questionCounter = document.getElementById("questionCounter");
+    const liveScore = document.getElementById("liveScore");
+    const timerBadge = document.getElementById("timerBadge");
+    const timerText = document.getElementById("timerText");
+    const overallProgress = document.getElementById("overallProgress");
+    const timerBar = document.getElementById("timerBar");
+    const questionText = document.getElementById("questionText");
+    const optionsContainer = document.getElementById("optionsContainer");
+
+    const feedbackPanel = document.getElementById("feedbackPanel");
+    const feedbackMessage = document.getElementById("feedbackMessage");
+    const nextBtn = document.getElementById("nextBtn");
+    const autoNextText = document.getElementById("autoNextText");
+    const autoNextBar = document.getElementById("autoNextBar");
+
+    const resultEmoji = document.getElementById("resultEmoji");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultSubtitle = document.getElementById("resultSubtitle");
+    const scoreCircle = document.getElementById("scoreCircle");
+    const resultPercent = document.getElementById("resultPercent");
+    const statCorrect = document.getElementById("statCorrect");
+    const statWrong = document.getElementById("statWrong");
+    const statTimeout = document.getElementById("statTimeout");
+    const restartBtn = document.getElementById("restartBtn");
+    const homeBtn = document.getElementById("homeBtn");
+    const totalQuestionsSubtitle = document.getElementById("totalQuestionsSubtitle");
+    const toggleReviewBtn = document.getElementById("toggleReviewBtn");
+    const reviewCount = document.getElementById("reviewCount");
+    const reviewContainer = document.getElementById("reviewContainer");
+
+    totalQuestionsSubtitle.textContent = `${QUESTIONS.length} ta test savoli • Har safar javoblar tasodifiy (random) joylashadi`;
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      if (theme === "dark") {
+        themeIcon.textContent = "☀️";
+        themeLabel.textContent = "Kun";
+        brandIcon.style.color = "#001F3F";
+      } else {
+        themeIcon.textContent = "🌙";
+        themeLabel.textContent = "Tun";
+        brandIcon.style.color = "#FFFFFF";
+      }
+      try {
+        localStorage.setItem("quiz_theme", theme);
+      } catch (e) {}
+    }
+
+    const savedTheme = (() => {
+      try { return localStorage.getItem("quiz_theme"); } catch (e) { return null; }
+    })();
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    } else {
+      applyTheme("light");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // =========================================================================
+    // SETTINGS CONTROLS
+    // =========================================================================
+    countButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        countButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const rawCount = btn.dataset.count;
+        selectedCount = rawCount === "all" ? QUESTIONS.length : parseInt(rawCount, 10);
+        selectedCountBadge.textContent = selectedCount === QUESTIONS.length ? `Jami (${QUESTIONS.length} ta)` : `${selectedCount} ta`;
+      });
+    });
+
+    function updateTimeUI(val) {
+      selectedTime = parseInt(val, 10);
+      timeSlider.value = selectedTime;
+      selectedTimeBadge.textContent = `${selectedTime} soniya`;
+      timePresetButtons.forEach(b => {
+        b.classList.toggle("active", parseInt(b.dataset.time, 10) === selectedTime);
+      });
+    }
+
+    timeSlider.addEventListener("input", (e) => updateTimeUI(e.target.value));
+    timePresetButtons.forEach(btn => {
+      btn.addEventListener("click", () => updateTimeUI(btn.dataset.time));
+    });
+
+    orderButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        orderButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        orderMode = btn.dataset.order;
+      });
+    });
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(screenEl) {
+      [homeScreen, quizScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screenEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearTimers() {
+      if (timerInterval) clearInterval(timerInterval);
+      if (autoNextTimeout) clearTimeout(autoNextTimeout);
+      if (autoNextInterval) clearInterval(autoNextInterval);
+      timerInterval = null;
+      autoNextTimeout = null;
+      autoNextInterval = null;
+    }
+
+    // =========================================================================
+    // QUIZ ENGINE
+    // =========================================================================
+    function startQuiz() {
+      clearTimers();
+      const baseList = orderMode === "random" ? shuffleArray(QUESTIONS) : [...QUESTIONS];
+      quizList = baseList.slice(0, Math.min(selectedCount, QUESTIONS.length));
+      currentIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      timeoutCount = 0;
+      wrongAnswersList = [];
+      liveScore.textContent = "0";
+      showScreen(quizScreen);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearTimers();
+      isAnswered = false;
+      feedbackPanel.classList.add("hidden");
+
+      const currentQ = quizList[currentIndex];
+      const total = quizList.length;
+
+      questionCounter.textContent = `${currentIndex + 1} / ${total}`;
+      overallProgress.style.width = `${((currentIndex + 1) / total) * 100}%`;
+      questionText.textContent = `${currentIndex + 1}. ${currentQ.q}`;
+
+      // Build options with original correctness flag (index 0 is ALWAYS correct)
+      const optionsWithFlag = currentQ.o.map((text, idx) => ({
+        text,
+        isCorrect: idx === 0
+      }));
+      // Shuffle options randomly so the correct answer lands in A, B, C, or D
+      const shuffledOptions = shuffleArray(optionsWithFlag);
+      const letters = ["A", "B", "C", "D"];
+
+      optionsContainer.innerHTML = "";
+      shuffledOptions.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn w-full p-3.5 sm:p-4 rounded-2xl flex items-start gap-3 cursor-pointer";
+        btn.dataset.correct = opt.isCorrect ? "true" : "false";
+        btn.innerHTML = `
+          <span class="option-letter w-8 h-8 rounded-xl flex items-center justify-center text-sm font-extrabold shrink-0">${letters[i]}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(btn));
+        optionsContainer.appendChild(btn);
+      });
+
+      startTimer();
+    }
+
+    function updateTimerAppearance() {
+      const ratio = remainingTime / selectedTime;
+      timerBar.style.width = `${Math.max(0, ratio * 100)}%`;
+      timerText.textContent = remainingTime;
+
+      timerBar.classList.remove("bg-emerald-500", "bg-amber-500", "bg-red-500");
+      timerBadge.classList.remove(
+        "bg-emerald-500/20", "text-emerald-600", "border-emerald-500/30",
+        "bg-amber-500/20", "text-amber-600", "border-amber-500/30",
+        "bg-red-500/20", "text-red-500", "border-red-500/30"
+      );
+
+      if (ratio > 0.5) {
+        timerBar.classList.add("bg-emerald-500");
+        timerBadge.classList.add("bg-emerald-500/20", "text-emerald-600", "border-emerald-500/30");
+      } else if (ratio > 0.25) {
+        timerBar.classList.add("bg-amber-500");
+        timerBadge.classList.add("bg-amber-500/20", "text-amber-600", "border-amber-500/30");
+      } else {
+        timerBar.classList.add("bg-red-500");
+        timerBadge.classList.add("bg-red-500/20", "text-red-500", "border-red-500/30");
+      }
+    }
+
+    function startTimer() {
+      remainingTime = selectedTime;
+      updateTimerAppearance();
+
+      timerInterval = setInterval(() => {
+        remainingTime--;
+        updateTimerAppearance();
+        if (remainingTime <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function disableOptionsAndReveal(selectedBtn) {
+      const allBtns = optionsContainer.querySelectorAll("button");
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        const isCorrect = btn.dataset.correct === "true";
+        if (isCorrect) {
+          btn.classList.add("option-correct");
+        } else if (btn === selectedBtn) {
+          btn.classList.add("option-wrong");
+        } else {
+          btn.classList.add("option-dimmed");
+        }
+      });
+    }
+
+    function handleAnswer(selectedBtn) {
+      if (isAnswered) return;
+      isAnswered = true;
+      clearTimers();
+
+      const isCorrect = selectedBtn.dataset.correct === "true";
+      disableOptionsAndReveal(selectedBtn);
+
+      if (isCorrect) {
+        correctCount++;
+        liveScore.textContent = String(correctCount);
+        feedbackMessage.textContent = "✅ To‘g‘ri javob!";
+        feedbackMessage.className = "text-sm font-bold text-emerald-500";
+      } else {
+        wrongCount++;
+        const currentQ = quizList[currentIndex];
+        const chosenText = selectedBtn.querySelector("span:last-child").textContent;
+        wrongAnswersList.push({
+          question: currentQ.q,
+          chosen: chosenText,
+          correct: currentQ.o[0],
+          timedOut: false
+        });
+        feedbackMessage.textContent = "❌ Noto‘g‘ri! To‘g‘ri javob yashil rangda belgilandi.";
+        feedbackMessage.className = "text-sm font-bold text-red-500";
+      }
+
+      startAutoAdvance();
+    }
+
+    function handleTimeout() {
+      if (isAnswered) return;
+      isAnswered = true;
+      timeoutCount++;
+      const currentQ = quizList[currentIndex];
+      wrongAnswersList.push({
+        question: currentQ.q,
+        chosen: "Vaqt tugadi (javob belgilanmadi)",
+        correct: currentQ.o[0],
+        timedOut: true
+      });
+      disableOptionsAndReveal(null);
+      feedbackMessage.textContent = "⏱ Vaqt tugadi! To‘g‘ri javob ko‘rsatildi.";
+      feedbackMessage.className = "text-sm font-bold text-amber-500";
+      startAutoAdvance();
+    }
+
+    function startAutoAdvance() {
+      feedbackPanel.classList.remove("hidden");
+      let countdownMs = 3000;
+      const stepMs = 100;
+      autoNextBar.style.width = "100%";
+      autoNextText.textContent = "Keyingi savolga 3 soniyada o‘tiladi...";
+
+      autoNextInterval = setInterval(() => {
+        countdownMs -= stepMs;
+        const secs = Math.max(0, Math.ceil(countdownMs / 1000));
+        autoNextBar.style.width = `${Math.max(0, (countdownMs / 3000) * 100)}%`;
+        autoNextText.textContent = secs > 0
+          ? `Keyingi savolga ${secs} soniyada o‘tiladi...`
+          : "Keyingi savolga o‘tilmoqda...";
+      }, stepMs);
+
+      autoNextTimeout = setTimeout(() => {
+        goNext();
+      }, 3000);
+    }
+
+    function goNext() {
+      clearTimers();
+      if (currentIndex + 1 < quizList.length) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      clearTimers();
+      const total = quizList.length;
+      const percent = Math.round((correctCount / total) * 100);
+
+      resultPercent.textContent = `${percent}%`;
+      statCorrect.textContent = String(correctCount);
+      statWrong.textContent = String(wrongCount);
+      statTimeout.textContent = String(timeoutCount);
+
+      if (percent >= 86) {
+        resultEmoji.textContent = "🏆";
+        resultTitle.textContent = "A’lo natija!";
+        resultSubtitle.textContent = "Institutsional iqtisodiyot bo‘yicha bilimingiz juda yuqori!";
+        scoreCircle.style.borderColor = "#10B981";
+        scoreCircle.style.background = "rgba(16, 185, 129, 0.14)";
+      } else if (percent >= 70) {
+        resultEmoji.textContent = "🎉";
+        resultTitle.textContent = "Yaxshi natija!";
+        resultSubtitle.textContent = "Siz mavzuni yaxshi o‘zlashtirgansiz.";
+        scoreCircle.style.borderColor = "#3B82F6";
+        scoreCircle.style.background = "rgba(59, 130, 246, 0.14)";
+      } else {
+        resultEmoji.textContent = "📚";
+        resultTitle.textContent = "Yana harakat qiling!";
+        resultSubtitle.textContent = "Xato javoblarni ko‘rib chiqib, qayta urinib ko‘ring.";
+        scoreCircle.style.borderColor = "#F59E0B";
+        scoreCircle.style.background = "rgba(245, 158, 11, 0.14)";
+      }
+
+      reviewContainer.classList.add("hidden");
+      if (wrongAnswersList.length > 0) {
+        toggleReviewBtn.classList.remove("hidden");
+        reviewCount.textContent = String(wrongAnswersList.length);
+        reviewContainer.innerHTML = wrongAnswersList.map((item, idx) => `
+          <div class="p-3.5 rounded-2xl border border-white/20" style="background: var(--option-bg);">
+            <p class="text-xs sm:text-sm font-bold mb-2">${idx + 1}. ${item.question}</p>
+            <p class="text-xs font-semibold text-red-500 mb-1">✖ Sizning javobingiz: ${item.chosen}</p>
+            <p class="text-xs font-semibold text-emerald-500">✔ To‘g‘ri javob: ${item.correct}</p>
+          </div>
+        `).join("");
+      } else {
+        toggleReviewBtn.classList.add("hidden");
+        reviewContainer.innerHTML = "";
+      }=====================================================
+    // EVENT LISTENERS
+    // =========================================================================
+    startQuizBtn.addEventListener("click", startQuiz);
+    nextBtn.addEventListener("click", goNext);
+    restartBtn.addEventListener("click", startQuiz);
+    homeBtn.addEventListener("click", () => {
+      clearTimers();
+      showScreen(homeScreen);
+    });
+    quitToHomeBtn.addEventListener("click", () => {
+      clearTimers();
+      showScreen(homeScreen);
+    });
+  </script>
+</body>
+</html>
